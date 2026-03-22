@@ -14,7 +14,7 @@ CYCLE_LENGTH = DAY_LENGTH + NIGHT_LENGTH
 
 RESOURCE_TYPES = ("berry", "tree", "stone")
 BUILDING_TYPES = ("camp", "garden", "marker")
-AGENT_NAMES = ("A01", "A02", "A03", "A04", "A05", "A06")
+AGENT_NAMES = ("A01", "A02", "A03")
 GUIDING_LAW = (
     "Understand this world and, through open social cooperation and competition, "
     "discover the unique value only you can create for the system."
@@ -100,6 +100,10 @@ class Agent:
     last_reflection_prompt_preview: str = ""
     last_reflection_latency_ms: int = 0
     last_feedback: str = ""
+    current_plan: dict[str, Any] = field(default_factory=dict)
+    current_plan_status: str = "idle"
+    last_interrupt_reason: str = ""
+    plan_interrupt_signal: dict[str, Any] = field(default_factory=dict)
     inventory: dict[str, int] = field(
         default_factory=lambda: {"berry": 0, "wood": 0, "stone": 0}
     )
@@ -336,7 +340,7 @@ class SiliconMatrixWorld:
             agent.visited_tiles.add((agent.x, agent.y))
             agent.note_mission(agent.mission)
             self.agents.append(agent)
-        self.log("World initialized. Six silicon agents have awakened.")
+        self.log(f"World initialized. {len(self.agents)} silicon agents have awakened.")
 
     def reset(self) -> None:
         with self.lock:
@@ -1699,6 +1703,9 @@ class SiliconMatrixWorld:
                         "last_reflection_prompt_preview": agent.last_reflection_prompt_preview,
                         "last_reflection_latency_ms": agent.last_reflection_latency_ms,
                         "last_feedback": agent.last_feedback,
+                        "current_plan": agent.current_plan,
+                        "current_plan_status": agent.current_plan_status,
+                        "last_interrupt_reason": agent.last_interrupt_reason,
                         "recent_model_events": list(agent.recent_model_events),
                         "long_term_memory": list(agent.long_term_memory),
                         "personality": agent.personality,

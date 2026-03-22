@@ -420,6 +420,8 @@ function renderAgentDetails(agent) {
     ["boredom", Math.min(agent.boredom * 5, 100)],
     ["social", Math.min(agent.social_reward * 12, 100)],
   ];
+  const currentPlan = agent.current_plan || {};
+  const planTarget = currentPlan.target ? JSON.stringify(currentPlan.target) : "{}";
 
   agentDetails.innerHTML = `
     <div class="agent-header">
@@ -445,6 +447,18 @@ function renderAgentDetails(agent) {
     <div class="mission">
       <strong>Current mission</strong>
       <p>${escapeHtml(agent.mission)}</p>
+    </div>
+    <div class="inventory">
+      <strong>Current plan</strong>
+      <ul>
+        <li>status: ${escapeHtml(agent.current_plan_status || "idle")}</li>
+        <li>interrupt: ${escapeHtml(agent.last_interrupt_reason || "none")}</li>
+        <li>task: ${escapeHtml(currentPlan.task || "none")}</li>
+        <li>intent: ${escapeHtml(currentPlan.intent || "none")}</li>
+        <li>target: ${escapeHtml(planTarget)}</li>
+        <li>expected ticks: ${Number(currentPlan.expected_ticks || 0)}</li>
+        <li>stop when: ${escapeHtml(currentPlan.stop_when || "none")}</li>
+      </ul>
     </div>
     <div class="beliefs">
       <strong>Long-term beliefs</strong>
@@ -591,7 +605,7 @@ async function loadConfig() {
   if (!response.ok) return;
   latestConfig = await response.json();
   const model = latestConfig.mind_mode === "remote" ? latestConfig.remote_model : latestConfig.ollama_model;
-  configMeta.textContent = `mind: ${latestConfig.mind_mode} - model: ${model} - strict: ${latestConfig.strict_llm}`;
+  configMeta.textContent = `mind: ${latestConfig.mind_mode} - model: ${model} - strict: ${latestConfig.strict_llm} - cadence: ${latestConfig.decision_cadence}`;
   configLoaded = true;
 }
 

@@ -1,0 +1,136 @@
+{
+  "meta": {
+    "mode": "ollama",
+    "seed": 7,
+    "strict_llm": true,
+    "decision_cadence": 20,
+    "days_requested": 1,
+    "ticks_simulated": 216,
+    "final_day": 2,
+    "final_tick": 216
+  },
+  "daily_summaries": [
+    {
+      "day": 1,
+      "avg_energy": 99.67,
+      "avg_health": 96.67,
+      "avg_sanity": 92.33,
+      "avg_boredom": 9.33,
+      "avg_trust": -0.22,
+      "mission_diversity": 1,
+      "top_missions": [
+        [
+          "Understand this world and, through open social cooperation and competition, discover the unique value only you can create for the system.",
+          3
+        ]
+      ],
+      "drift_counts": {
+        "stable": 3
+      },
+      "dominant_tension_counts": {
+        "continuity_pressure": 1,
+        "novelty_hunger": 2
+      },
+      "avg_tensions": {
+        "safety_pressure": 0.076,
+        "resource_pressure": 0.102,
+        "social_pull": 0.267,
+        "novelty_hunger": 0.574,
+        "continuity_pressure": 0.282,
+        "ambition_pull": 0.225,
+        "uncertainty": 0.089
+      },
+      "avg_stable_biases": {
+        "safety_bias": -0.006,
+        "resource_bias": 0.323,
+        "social_bias": 0.0,
+        "novelty_bias": -0.049,
+        "continuity_bias": 0.135,
+        "ambition_bias": 0.0,
+        "uncertainty_bias": -0.22
+      },
+      "fulfilled_commitments_total": 0,
+      "broken_commitments_total": 0,
+      "active_commitments_total": 0,
+      "commitment_status_counts": {
+        "declined": 1
+      }
+    }
+  ],
+  "final_provider_health": {
+    "total_events": 24,
+    "success_events": 24,
+    "fallback_events": 0,
+    "decision_events": 21,
+    "reflection_events": 3,
+    "success_rate": 1.0,
+    "fallback_rate": 0.0,
+    "avg_latency_ms": 2119,
+    "provider_counts": {
+      "ollama-cached": 19,
+      "ollama": 3,
+      "ollama-cadenced-hold": 1,
+      "rule-executor": 1
+    },
+    "top_failure_reasons": []
+  },
+  "execution_profile": {
+    "llm_decision_calls": 46,
+    "cached_decision_reuses": 550
+  },
+  "final_agents": [
+    {
+      "name": "A01",
+      "mission": "Understand this world and, through open social cooperation and competition, discover the unique value only you can create for the system.",
+      "trust_score": 0.0,
+      "identity_drift": {
+        "score": 0.043,
+        "label": "stable",
+        "mission_changes": 0,
+        "tension_changes": 0,
+        "trust_span": 0.0
+      },
+      "fulfilled_commitments": 0,
+      "broken_commitments": 0,
+      "dominant_tension": "continuity_pressure",
+      "dominant_stable_bias": "resource_bias"
+    },
+    {
+      "name": "A02",
+      "mission": "Understand this world and, through open social cooperation and competition, discover the unique value only you can create for the system.",
+      "trust_score": -0.33,
+      "identity_drift": {
+        "score": 0.093,
+        "label": "stable",
+        "mission_changes": 0,
+        "tension_changes": 0,
+        "trust_span": 0.0
+      },
+      "fulfilled_commitments": 0,
+      "broken_commitments": 0,
+      "dominant_tension": "novelty_hunger",
+      "dominant_stable_bias": "resource_bias"
+    },
+    {
+      "name": "A03",
+      "mission": "Understand this world and, through open social cooperation and competition, discover the unique value only you can create for the system.",
+      "trust_score": -0.33,
+      "identity_drift": {
+        "score": 0.094,
+        "label": "stable",
+        "mission_changes": 0,
+        "tension_changes": 0,
+        "trust_span": 0.0
+      },
+      "fulfilled_commitments": 0,
+      "broken_commitments": 0,
+      "dominant_tension": "novelty_hunger",
+      "dominant_stable_bias": "resource_bias"
+    }
+  ],
+  "final_world": {
+    "resource_count": 47,
+    "building_count": 0,
+    "commitment_count": 1
+  }
+}

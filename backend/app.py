@@ -9,6 +9,7 @@ from fastapi import FastAPI
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
+from .controller import EventDrivenCognitionController
 from .memory import JsonMemoryStore
 from .minds import MindConfig, build_mind
 from .simulation import build_world
@@ -18,19 +19,45 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 STATIC_DIR = BASE_DIR / "static"
 DATA_DIR = BASE_DIR / "data" / "memory"
 
+
+def load_dotenv(path: Path) -> None:
+    if not path.exists():
+        return
+    for raw_line in path.read_text(encoding="utf-8").splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        key = key.strip()
+        value = value.strip().strip("\"'")
+        os.environ.setdefault(key, value)
+
+
+load_dotenv(BASE_DIR / ".env")
+
+MIND_MODE = os.getenv("SILICON_MATRIX_MIND", "rule").strip().lower()
+STRICT_LLM = os.getenv("SILICON_MATRIX_STRICT_LLM", "").strip().lower() in {"1", "true", "yes", "on"}
+DECISION_CADENCE = int(os.getenv("SILICON_MATRIX_DECISION_CADENCE", "3") or "3")
+
 app = FastAPI(title="Silicon Matrix Prototype")
 world = build_world()
 memory_store = JsonMemoryStore(DATA_DIR)
 mind = build_mind(
     MindConfig(
-        mode=os.getenv("SILICON_MATRIX_MIND", "rule").strip().lower(),
-        strict_llm=os.getenv("SILICON_MATRIX_STRICT_LLM", "").strip().lower() in {"1", "true", "yes", "on"},
+        mode=MIND_MODE,
+        strict_llm=STRICT_LLM,
         ollama_model=os.getenv("SILICON_MATRIX_OLLAMA_MODEL", "qwen2.5:7b"),
         ollama_host=os.getenv("SILICON_MATRIX_OLLAMA_HOST", "http://127.0.0.1:11434"),
         remote_model=os.getenv("SILICON_MATRIX_REMOTE_MODEL", "gpt-4.1-mini"),
         remote_base_url=os.getenv("SILICON_MATRIX_REMOTE_BASE_URL", "https://api.openai.com/v1"),
         remote_api_key=os.getenv("SILICON_MATRIX_REMOTE_API_KEY", ""),
     )
+)
+controller = EventDrivenCognitionController(
+    world=world,
+    mind=mind,
+    mode=MIND_MODE,
+    decision_cadence=DECISION_CADENCE,
 )
 app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 
@@ -99,7 +126,7 @@ def advance_world() -> None:
         for agent in world.agents:
             world.apply_decay(agent)
             loop_state = world.cognitive_loop_state(agent)
-            decision = mind.decide(world, agent)
+            decision = controller.decide(agent, loop_state)
             meta = decision.get("_meta", {})
             agent.last_provider = str(meta.get("provider", "rule"))
             agent.last_model = str(meta.get("model", "builtin"))
@@ -205,6 +232,9 @@ def advance_world() -> None:
                     "last_decision_preview": agent.last_decision_preview,
                     "last_decision_prompt_preview": agent.last_decision_prompt_preview,
                     "last_decision_latency_ms": agent.last_decision_latency_ms,
+                    "current_plan": agent.current_plan,
+                    "current_plan_status": agent.current_plan_status,
+                    "last_interrupt_reason": agent.last_interrupt_reason,
                     "last_reflection_source": agent.last_reflection_source,
                     "last_reflection_reason": agent.last_reflection_reason,
                     "last_reflection_preview": agent.last_reflection_preview,
@@ -258,6 +288,9 @@ def metrics_snapshot() -> dict:
             "motivation": agent["motivation"],
             "identity_drift": agent["identity_drift"],
             "last_feedback": agent["last_feedback"],
+            "current_plan": agent["current_plan"],
+            "current_plan_status": agent["current_plan_status"],
+            "last_interrupt_reason": agent["last_interrupt_reason"],
             "long_term_memory_size": len(agent["long_term_memory"]),
             "known_agents_count": agent["known_agents_count"],
             "visited_tiles_count": agent["visited_tiles_count"],
@@ -314,10 +347,9 @@ async def state() -> dict:
 @app.get("/api/config")
 async def config() -> dict[str, str]:
     return {
-        "mind_mode": os.getenv("SILICON_MATRIX_MIND", "rule").strip().lower(),
-        "strict_llm": str(
-            os.getenv("SILICON_MATRIX_STRICT_LLM", "").strip().lower() in {"1", "true", "yes", "on"}
-        ).lower(),
+        "mind_mode": MIND_MODE,
+        "strict_llm": str(STRICT_LLM).lower(),
+        "decision_cadence": str(DECISION_CADENCE),
         "ollama_model": os.getenv("SILICON_MATRIX_OLLAMA_MODEL", "qwen2.5:7b"),
         "ollama_host": os.getenv("SILICON_MATRIX_OLLAMA_HOST", "http://127.0.0.1:11434"),
         "remote_model": os.getenv("SILICON_MATRIX_REMOTE_MODEL", "gpt-4.1-mini"),

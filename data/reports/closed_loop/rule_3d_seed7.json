@@ -1,0 +1,220 @@
+{
+  "meta": {
+    "mode": "rule",
+    "seed": 7,
+    "strict_llm": false,
+    "days_requested": 3,
+    "ticks_simulated": 648,
+    "final_day": 4,
+    "final_tick": 648
+  },
+  "daily_summaries": [
+    {
+      "day": 1,
+      "avg_energy": 73,
+      "avg_health": 98,
+      "avg_sanity": 85,
+      "avg_boredom": 0,
+      "avg_trust": 31.55,
+      "mission_diversity": 1,
+      "top_missions": [
+        [
+          "Map the unknown and turn discovery into value for the whole system.",
+          3
+        ]
+      ],
+      "drift_counts": {
+        "emerging": 1,
+        "stable": 2
+      },
+      "dominant_tension_counts": {
+        "ambition_pull": 3
+      },
+      "avg_tensions": {
+        "safety_pressure": 0.07,
+        "resource_pressure": 0.0,
+        "social_pull": 0.301,
+        "novelty_hunger": 0.306,
+        "continuity_pressure": 1.0,
+        "ambition_pull": 1.0,
+        "uncertainty": 0.278
+      },
+      "avg_stable_biases": {
+        "safety_bias": -0.007,
+        "resource_bias": 0.134,
+        "social_bias": 0.182,
+        "novelty_bias": 0.08,
+        "continuity_bias": 0.118,
+        "ambition_bias": 0.0,
+        "uncertainty_bias": -0.062
+      },
+      "fulfilled_commitments_total": 4,
+      "broken_commitments_total": 0,
+      "active_commitments_total": 0,
+      "commitment_status_counts": {
+        "fulfilled": 2
+      }
+    },
+    {
+      "day": 2,
+      "avg_energy": 73,
+      "avg_health": 100,
+      "avg_sanity": 82,
+      "avg_boredom": 0,
+      "avg_trust": 114.89,
+      "mission_diversity": 1,
+      "top_missions": [
+        [
+          "Map the unknown and turn discovery into value for the whole system.",
+          3
+        ]
+      ],
+      "drift_counts": {
+        "emerging": 3
+      },
+      "dominant_tension_counts": {
+        "ambition_pull": 3
+      },
+      "avg_tensions": {
+        "safety_pressure": 0.001,
+        "resource_pressure": 0.0,
+        "social_pull": 0.449,
+        "novelty_hunger": 0.433,
+        "continuity_pressure": 1.0,
+        "ambition_pull": 1.0,
+        "uncertainty": 0.21
+      },
+      "avg_stable_biases": {
+        "safety_bias": -0.007,
+        "resource_bias": 0.233,
+        "social_bias": 0.37,
+        "novelty_bias": 0.136,
+        "continuity_bias": 0.25,
+        "ambition_bias": 0.0,
+        "uncertainty_bias": -0.127
+      },
+      "fulfilled_commitments_total": 4,
+      "broken_commitments_total": 0,
+      "active_commitments_total": 2,
+      "commitment_status_counts": {
+        "fulfilled": 2,
+        "open": 1
+      }
+    },
+    {
+      "day": 3,
+      "avg_energy": 73,
+      "avg_health": 100,
+      "avg_sanity": 79.67,
+      "avg_boredom": 0,
+      "avg_trust": 208.89,
+      "mission_diversity": 1,
+      "top_missions": [
+        [
+          "Map the unknown and turn discovery into value for the whole system.",
+          3
+        ]
+      ],
+      "drift_counts": {
+        "emerging": 3
+      },
+      "dominant_tension_counts": {
+        "ambition_pull": 3
+      },
+      "avg_tensions": {
+        "safety_pressure": 0.001,
+        "resource_pressure": 0.0,
+        "social_pull": 0.514,
+        "novelty_hunger": 0.477,
+        "continuity_pressure": 1.0,
+        "ambition_pull": 1.0,
+        "uncertainty": 0.188
+      },
+      "avg_stable_biases": {
+        "safety_bias": -0.007,
+        "resource_bias": 0.311,
+        "social_bias": 0.688,
+        "novelty_bias": 0.121,
+        "continuity_bias": 0.423,
+        "ambition_bias": 0.0,
+        "uncertainty_bias": -0.182
+      },
+      "fulfilled_commitments_total": 4,
+      "broken_commitments_total": 0,
+      "active_commitments_total": 2,
+      "commitment_status_counts": {
+        "fulfilled": 2,
+        "open": 1
+      }
+    }
+  ],
+  "final_provider_health": {
+    "total_events": 24,
+    "success_events": 24,
+    "fallback_events": 0,
+    "decision_events": 21,
+    "reflection_events": 3,
+    "success_rate": 1.0,
+    "fallback_rate": 0.0,
+    "avg_latency_ms": 0,
+    "provider_counts": {
+      "rule": 24
+    },
+    "top_failure_reasons": []
+  },
+  "final_agents": [
+    {
+      "name": "A01",
+      "mission": "Map the unknown and turn discovery into value for the whole system.",
+      "trust_score": 117.0,
+      "identity_drift": {
+        "score": 0.391,
+        "label": "emerging",
+        "mission_changes": 1,
+        "tension_changes": 0,
+        "trust_span": 89.0
+      },
+      "fulfilled_commitments": 2,
+      "broken_commitments": 0,
+      "dominant_tension": "ambition_pull",
+      "dominant_stable_bias": "resource_bias"
+    },
+    {
+      "name": "A02",
+      "mission": "Map the unknown and turn discovery into value for the whole system.",
+      "trust_score": 236.67,
+      "identity_drift": {
+        "score": 0.4,
+        "label": "emerging",
+        "mission_changes": 1,
+        "tension_changes": 0,
+        "trust_span": 189.0
+      },
+      "fulfilled_commitments": 2,
+      "broken_commitments": 0,
+      "dominant_tension": "ambition_pull",
+      "dominant_stable_bias": "social_bias"
+    },
+    {
+      "name": "A03",
+      "mission": "Map the unknown and turn discovery into value for the whole system.",
+      "trust_score": 275.0,
+      "identity_drift": {
+        "score": 0.385,
+        "label": "emerging",
+        "mission_changes": 1,
+        "tension_changes": 0,
+        "trust_span": 254.0
+      },
+      "fulfilled_commitments": 0,
+      "broken_commitments": 0,
+      "dominant_tension": "ambition_pull",
+      "dominant_stable_bias": "social_bias"
+    }
+  ],
+  "final_world": {
+    "resource_count": 44,
+    "building_count": 0,
+    "commitment_count": 3
+  }
+}

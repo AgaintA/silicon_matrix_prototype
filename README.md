@@ -120,8 +120,8 @@ The backend also supports an OpenAI-compatible chat completions endpoint.
 ```powershell
 $env:SILICON_MATRIX_MIND="remote"
 $env:SILICON_MATRIX_STRICT_LLM="true"
-$env:SILICON_MATRIX_REMOTE_MODEL="gpt-4.1-mini"
-$env:SILICON_MATRIX_REMOTE_BASE_URL="https://api.openai.com/v1"
+$env:SILICON_MATRIX_REMOTE_MODEL="MiniMax-M2.7-highspeed"
+$env:SILICON_MATRIX_REMOTE_BASE_URL="https://api.minimaxi.com/v1"
 $env:SILICON_MATRIX_REMOTE_API_KEY="your_api_key_here"
 python -m uvicorn backend.app:app --reload --host 127.0.0.1 --port 8000
 ```

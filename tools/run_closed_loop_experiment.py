@@ -4,21 +4,25 @@ import argparse
 import json
 import sys
 import os
+import time
 from collections import Counter
 from pathlib import Path
 from statistics import mean
 from typing import Any
 
+import httpx
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from backend.minds import MindConfig, build_mind
-from backend.simulation import CYCLE_LENGTH, SiliconMatrixWorld
+from backend.minds import MindConfig, PromptMixin, build_mind
+from backend.simulation import CYCLE_LENGTH, RuleBasedMind, SiliconMatrixWorld
 
 
 REPORT_DIR = PROJECT_ROOT / "data" / "reports" / "closed_loop"
+
+REUSABLE_ACTIONS = {"move", "gather", "rest", "build"}
 
 
 def append_model_event(world: SiliconMatrixWorld, agent, event: dict[str, Any]) -> None:
@@ -126,6 +130,257 @@ def final_agent_summaries(world: SiliconMatrixWorld) -> list[dict[str, Any]]:
     return summaries
 
 
+def local_decision_signal(world: SiliconMatrixWorld, agent, loop_state: dict[str, Any]) -> dict[str, Any]:
+    perception = loop_state["perception"]
+    commitments = perception.get("active_commitments", [])
+    nearby_agents = perception.get("nearby_agents", [])
+    return {
+        "danger": perception.get("current_hazard", ""),
+        "tile_resource": perception.get("tile_resource", ""),
+        "nearby_agents": tuple(item["id"] for item in nearby_agents[:3]),
+        "commitments": tuple(
+            sorted(
+                f"{item['id']}:{item['status']}"
+                for item in commitments
+            )
+        ),
+        "low_energy": agent.energy <= 30,
+        "low_berry": agent.inventory["berry"] == 0,
+    }
+
+
+def is_structurally_complete_action(parsed: dict[str, Any]) -> bool:
+    if not PromptMixin._is_valid_action(parsed):
+        return False
+    action_type = str(parsed.get("type", ""))
+    if action_type == "move":
+        target = parsed.get("target")
+        return isinstance(target, (list, tuple)) and len(target) == 2
+    if action_type == "give":
+        return "target" in parsed and "item" in parsed
+    if action_type == "talk":
+        return "target" in parsed and "text" in parsed
+    if action_type == "build":
+        return "building" in parsed
+    if action_type == "offer_trade":
+        return "target" in parsed and "offer_item" in parsed and "request_item" in parsed
+    if action_type == "offer_aid":
+        return "target" in parsed
+    if action_type in {"accept_trade", "decline_trade", "accept_aid", "decline_aid"}:
+        return "commitment_id" in parsed
+    return True
+
+
+def should_refresh_local_decision(
+    *,
+    world: SiliconMatrixWorld,
+    agent,
+    cadence: int,
+    cached_decision: dict[str, Any] | None,
+    last_llm_tick: int,
+    previous_signal: dict[str, Any] | None,
+    current_signal: dict[str, Any],
+) -> tuple[bool, str]:
+    if cached_decision is None:
+        return True, "no-cached-plan"
+    if cadence > 0 and world.tick - last_llm_tick >= cadence:
+        return True, "cadence"
+    if previous_signal is None:
+        return True, "first-signal"
+    if current_signal["danger"] != previous_signal["danger"]:
+        return True, "danger-shift"
+    if current_signal["nearby_agents"] != previous_signal["nearby_agents"]:
+        return True, "social-shift"
+    if current_signal["commitments"] != previous_signal["commitments"]:
+        return True, "commitment-shift"
+    if current_signal["low_energy"] != previous_signal["low_energy"]:
+        return True, "energy-threshold"
+    if current_signal["low_berry"] != previous_signal["low_berry"]:
+        return True, "berry-threshold"
+    return False, "cached"
+
+
+def summarize_local_loop(loop_state: dict[str, Any], agent, world: SiliconMatrixWorld) -> str:
+    perception = loop_state["perception"]
+    nearby_resources = perception.get("nearby_resources", [])[:4]
+    nearby_agents = perception.get("nearby_agents", [])[:3]
+    dominant = loop_state["motivation"].get("dominant_tensions", [])[:3]
+    commitments = perception.get("active_commitments", [])[:3]
+    summary = {
+        "day": world.day,
+        "tick": world.tick,
+        "phase": world.phase_name,
+        "position": perception.get("position", [agent.x, agent.y]),
+        "stats": {
+            "energy": agent.energy,
+            "health": agent.health,
+            "sanity": agent.sanity,
+            "boredom": agent.boredom,
+        },
+        "inventory": dict(agent.inventory),
+        "tile_resource": perception.get("tile_resource", ""),
+        "danger": perception.get("current_hazard", ""),
+        "nearby_resources": [
+            {"kind": item["kind"], "position": item["position"], "amount": item["amount"]}
+            for item in nearby_resources
+        ],
+        "nearby_agents": [
+            {
+                "id": item["id"],
+                "name": item["name"],
+                "position": item["position"],
+                "energy": item["energy"],
+                "health": item["health"],
+                "danger": item["danger"],
+            }
+            for item in nearby_agents
+        ],
+        "dominant_tensions": dominant,
+        "memory_hints": [item.get("text", "") for item in loop_state["retrieval"][:3]],
+        "open_commitments": commitments,
+        "mission": agent.mission,
+        "last_feedback": agent.last_feedback,
+    }
+    return json.dumps(summary, ensure_ascii=False)
+
+
+def call_local_ollama_decision(
+    *,
+    world: SiliconMatrixWorld,
+    agent,
+    loop_state: dict[str, Any],
+    model: str,
+    host: str,
+    refresh_reason: str,
+) -> dict[str, Any]:
+    prompt = summarize_local_loop(loop_state, agent, world)
+    started_at = time.perf_counter()
+    raw_text = ""
+    try:
+        with httpx.Client(timeout=45.0) as client:
+            response = client.post(
+                f"{host.rstrip('/')}/api/chat",
+                json={
+                    "model": model,
+                    "stream": False,
+                    "format": "json",
+                    "messages": [
+                        {
+                            "role": "system",
+                            "content": (
+                                "Return one compact JSON action only. "
+                                "Allowed type values: move, gather, give, talk, build, rest, "
+                                "offer_trade, accept_trade, decline_trade, offer_aid, accept_aid, decline_aid. "
+                                "Use type, thought, and any required fields only. "
+                                "For gather do not include a target field."
+                            ),
+                        },
+                        {
+                            "role": "user",
+                            "content": (
+                                "Choose the next action from this compact world state. "
+                                f"Refresh reason: {refresh_reason}. "
+                                f"State JSON: {prompt}"
+                            ),
+                        },
+                    ],
+                    "options": {
+                        "temperature": 0.28,
+                        "repeat_penalty": 1.04,
+                    },
+                },
+            )
+            response.raise_for_status()
+            payload = response.json()
+            message = payload.get("message", {})
+            raw_text = str(message.get("content", "") or message.get("thinking", "")).strip()
+            parsed = PromptMixin._normalize_action_payload(PromptMixin._extract_json_object(raw_text))
+            if is_structurally_complete_action(parsed):
+                parsed["_meta"] = {
+                    "provider": "ollama-cadenced",
+                    "model": model,
+                    "reason": f"llm-json-ok:{refresh_reason}",
+                    "preview": PromptMixin._preview_text(raw_text),
+                    "prompt_preview": PromptMixin._preview_text(prompt),
+                    "latency_ms": int((time.perf_counter() - started_at) * 1000),
+                }
+                return parsed
+            reason = f"invalid-action-shape:{parsed.get('type', 'missing')}"
+    except Exception as exc:
+        reason = PromptMixin._error_reason("ollama-cadenced-decide-error", exc)
+    return {
+        "type": "rest",
+        "thought": "Local model output was unusable. Pause and preserve continuity.",
+        "_meta": {
+            "provider": "ollama-cadenced-hold",
+            "model": model,
+            "reason": reason,
+            "preview": PromptMixin._preview_text(raw_text) if raw_text else "",
+            "prompt_preview": PromptMixin._preview_text(prompt),
+            "latency_ms": int((time.perf_counter() - started_at) * 1000),
+        },
+    }
+
+
+def replay_or_fallback_decision(
+    *,
+    cached_decision: dict[str, Any] | None,
+    world: SiliconMatrixWorld,
+    agent,
+    rule_fallback: RuleBasedMind,
+) -> dict[str, Any]:
+    if cached_decision is not None:
+        action_type = str(cached_decision.get("type", ""))
+        if action_type in REUSABLE_ACTIONS:
+            if action_type == "move" and "target" in cached_decision:
+                return {
+                    **cached_decision,
+                    "_meta": {
+                        "provider": "ollama-cached",
+                        "model": str(cached_decision.get("_meta", {}).get("model", "builtin")),
+                        "reason": "reuse-cached-plan",
+                        "preview": str(cached_decision.get("_meta", {}).get("preview", "")),
+                        "prompt_preview": str(cached_decision.get("_meta", {}).get("prompt_preview", "")),
+                        "latency_ms": 0,
+                    },
+                }
+            if action_type == "gather" and world.resource_at(agent.x, agent.y) is not None:
+                return {
+                    **cached_decision,
+                    "_meta": {
+                        "provider": "ollama-cached",
+                        "model": str(cached_decision.get("_meta", {}).get("model", "builtin")),
+                        "reason": "reuse-cached-plan",
+                        "preview": str(cached_decision.get("_meta", {}).get("preview", "")),
+                        "prompt_preview": str(cached_decision.get("_meta", {}).get("prompt_preview", "")),
+                        "latency_ms": 0,
+                    },
+                }
+            if action_type == "rest":
+                return {
+                    **cached_decision,
+                    "_meta": {
+                        "provider": "ollama-cached",
+                        "model": str(cached_decision.get("_meta", {}).get("model", "builtin")),
+                        "reason": "reuse-cached-plan",
+                        "preview": str(cached_decision.get("_meta", {}).get("preview", "")),
+                        "prompt_preview": str(cached_decision.get("_meta", {}).get("prompt_preview", "")),
+                        "latency_ms": 0,
+                    },
+                }
+
+    fallback = rule_fallback.decide(world, agent)
+    fallback["_meta"] = {
+        "provider": "rule-executor",
+        "model": "builtin",
+        "reason": "local-skip-fallback",
+        "preview": "",
+        "prompt_preview": "",
+        "latency_ms": 0,
+    }
+    return fallback
+
+
 def run_experiment(
     days: int,
     *,
@@ -137,6 +392,7 @@ def run_experiment(
     remote_api_key: str,
     ollama_model: str,
     ollama_host: str,
+    decision_cadence: int,
 ) -> dict[str, Any]:
     world = SiliconMatrixWorld(rng_seed=seed)
     mind = build_mind(
@@ -152,6 +408,12 @@ def run_experiment(
     )
     total_ticks = days * CYCLE_LENGTH
     daily_summaries: list[dict[str, Any]] = []
+    rule_fallback = RuleBasedMind()
+    cached_decisions: dict[str, dict[str, Any] | None] = {agent.agent_id: None for agent in world.agents}
+    last_llm_tick: dict[str, int] = {agent.agent_id: -10_000 for agent in world.agents}
+    last_signals: dict[str, dict[str, Any] | None] = {agent.agent_id: None for agent in world.agents}
+    llm_decision_calls = 0
+    cached_decision_reuses = 0
 
     for _ in range(total_ticks):
         previous_phase = world.is_night
@@ -198,7 +460,41 @@ def run_experiment(
         for agent in world.agents:
             world.apply_decay(agent)
             loop_state = world.cognitive_loop_state(agent)
-            decision = mind.decide(world, agent)
+            if mode == "ollama" and decision_cadence > 1:
+                current_signal = local_decision_signal(world, agent, loop_state)
+                refresh, refresh_reason = should_refresh_local_decision(
+                    world=world,
+                    agent=agent,
+                    cadence=decision_cadence,
+                    cached_decision=cached_decisions[agent.agent_id],
+                    last_llm_tick=last_llm_tick[agent.agent_id],
+                    previous_signal=last_signals[agent.agent_id],
+                    current_signal=current_signal,
+                )
+                if refresh:
+                    decision = call_local_ollama_decision(
+                        world=world,
+                        agent=agent,
+                        loop_state=loop_state,
+                        model=ollama_model,
+                        host=ollama_host,
+                        refresh_reason=refresh_reason,
+                    )
+                    cached_decisions[agent.agent_id] = decision
+                    last_llm_tick[agent.agent_id] = world.tick
+                    llm_decision_calls += 1
+                else:
+                    decision = replay_or_fallback_decision(
+                        cached_decision=cached_decisions[agent.agent_id],
+                        world=world,
+                        agent=agent,
+                        rule_fallback=rule_fallback,
+                    )
+                    if decision.get("_meta", {}).get("provider") == "ollama-cached":
+                        cached_decision_reuses += 1
+                last_signals[agent.agent_id] = current_signal
+            else:
+                decision = mind.decide(world, agent)
             meta = decision.get("_meta", {})
             agent.last_provider = str(meta.get("provider", "rule"))
             agent.last_model = str(meta.get("model", "builtin"))
@@ -273,6 +569,7 @@ def run_experiment(
             "mode": mode,
             "seed": seed,
             "strict_llm": strict_llm,
+            "decision_cadence": decision_cadence,
             "days_requested": days,
             "ticks_simulated": total_ticks,
             "final_day": world.day,
@@ -280,6 +577,10 @@ def run_experiment(
         },
         "daily_summaries": daily_summaries,
         "final_provider_health": final_snapshot["meta"]["provider_health"],
+        "execution_profile": {
+            "llm_decision_calls": llm_decision_calls,
+            "cached_decision_reuses": cached_decision_reuses,
+        },
         "final_agents": final_agent_summaries(world),
         "final_world": {
             "resource_count": len(final_snapshot["resources"]),
@@ -308,9 +609,15 @@ def report_markdown(report: dict[str, Any]) -> str:
         "",
         f"- mode: `{meta['mode']}`",
         f"- strict_llm: `{meta['strict_llm']}`",
+        f"- decision_cadence: `{meta.get('decision_cadence', 1)}`",
         f"- seed: `{meta['seed']}`",
         f"- ticks_simulated: `{meta['ticks_simulated']}`",
         f"- final_day_counter: `{meta['final_day']}`",
+        "",
+        "## Execution Profile",
+        "",
+        f"- llm_decision_calls: `{report.get('execution_profile', {}).get('llm_decision_calls', 0)}`",
+        f"- cached_decision_reuses: `{report.get('execution_profile', {}).get('cached_decision_reuses', 0)}`",
         "",
         "## Daily Summary",
         "",
@@ -384,6 +691,7 @@ def main() -> None:
     parser.add_argument("--mode", type=str, default="rule", choices=["rule", "ollama", "remote"])
     parser.add_argument("--seed", type=int, default=7)
     parser.add_argument("--strict-llm", action="store_true", help="Enable strict_llm when mode is remote or ollama.")
+    parser.add_argument("--decision-cadence", type=int, default=1, help="When >1 and mode=ollama, reuse local plans between model calls.")
     parser.add_argument("--remote-model", type=str, default=os.getenv("SILICON_MATRIX_REMOTE_MODEL", "gpt-4.1-mini"))
     parser.add_argument("--remote-base-url", type=str, default=os.getenv("SILICON_MATRIX_REMOTE_BASE_URL", "https://api.openai.com/v1"))
     parser.add_argument("--remote-api-key", type=str, default=os.getenv("SILICON_MATRIX_REMOTE_API_KEY", ""))
@@ -408,6 +716,7 @@ def main() -> None:
             remote_api_key=args.remote_api_key,
             ollama_model=args.ollama_model,
             ollama_host=args.ollama_host,
+            decision_cadence=args.decision_cadence,
         )
         reports.append(report)
         stem = f"{args.mode}_{days}d_seed{args.seed}"

@@ -12,6 +12,7 @@ from .simulation import Agent, RuleBasedMind, SiliconMatrixWorld
 
 class PromptMixin:
     PREVIEW_LIMIT = 240
+    PLAN_TASKS = {"gather", "rest", "explore", "talk", "trade", "aid", "build", "evacuate", "move"}
 
     @staticmethod
     def _extract_json_object(text: str) -> dict[str, Any]:
@@ -26,6 +27,67 @@ class PromptMixin:
             if start >= 0 and end > start:
                 return json.loads(text[start : end + 1])
             raise
+
+    @staticmethod
+    def _normalize_action_payload(parsed: dict[str, Any]) -> dict[str, Any]:
+        if not isinstance(parsed, dict):
+            return parsed
+        if "type" not in parsed and isinstance(parsed.get("action"), str):
+            parsed["type"] = str(parsed["action"])
+        return parsed
+
+    @classmethod
+    def _normalize_plan_payload(cls, parsed: dict[str, Any]) -> dict[str, Any]:
+        if not isinstance(parsed, dict):
+            return parsed
+        if "task" not in parsed:
+            if isinstance(parsed.get("action"), str):
+                parsed["task"] = str(parsed["action"])
+            elif isinstance(parsed.get("type"), str):
+                parsed["task"] = str(parsed["type"])
+
+        aliases = {
+            "socialize": "talk",
+            "chat": "talk",
+            "collect": "gather",
+            "gather_resource": "gather",
+            "help": "aid",
+            "assist": "aid",
+            "rescue": "aid",
+            "move_to": "move",
+            "travel": "move",
+            "explore_area": "explore",
+            "flee": "evacuate",
+        }
+        task = str(parsed.get("task", "")).strip().lower()
+        parsed["task"] = aliases.get(task, task)
+
+        target = parsed.get("target")
+        if isinstance(target, str):
+            if parsed["task"] == "gather" and target in {"berry", "tree", "stone"}:
+                parsed["target"] = {"kind": target}
+            elif parsed["task"] in {"talk", "trade", "aid"}:
+                parsed["target"] = {"agent_id": target}
+            elif parsed["task"] == "build":
+                parsed["target"] = {"building": target}
+        elif isinstance(target, (list, tuple)) and len(target) == 2:
+            parsed["target"] = {"position": [int(target[0]), int(target[1])]}
+
+        expected_ticks = parsed.get("expected_ticks", parsed.get("duration_ticks", 6))
+        try:
+            expected_ticks = int(expected_ticks)
+        except Exception:
+            expected_ticks = 6
+        parsed["expected_ticks"] = max(6, min(60, expected_ticks))
+
+        intent = str(parsed.get("intent", "")).strip()
+        if not intent:
+            parsed["intent"] = f"Follow through on {parsed['task'] or 'the next task'}."
+
+        stop_when = str(parsed.get("stop_when", "")).strip()
+        if not stop_when:
+            parsed["stop_when"] = "Interrupt on danger, social change, or task completion."
+        return parsed
 
     @staticmethod
     def _is_valid_action(parsed: dict[str, Any]) -> bool:
@@ -46,6 +108,13 @@ class PromptMixin:
             "accept_aid",
             "decline_aid",
         }
+
+    @classmethod
+    def _is_valid_plan(cls, parsed: dict[str, Any]) -> bool:
+        if not isinstance(parsed, dict):
+            return False
+        task = parsed.get("task")
+        return isinstance(task, str) and task in cls.PLAN_TASKS
 
     @classmethod
     def _preview_text(cls, text: str, limit: int | None = None) -> str:
@@ -154,6 +223,32 @@ class PromptMixin:
             },
         }
 
+    def _strict_hold_plan(
+        self,
+        *,
+        provider: str,
+        model: str,
+        reason: str,
+        prompt_text: str,
+        raw_text: str,
+        started_at: float,
+    ) -> dict[str, Any]:
+        return {
+            "intent": "Preserve continuity until a clearer strategic orientation appears.",
+            "task": "rest",
+            "target": {},
+            "expected_ticks": 6,
+            "stop_when": "Interrupt on danger, social change, or successful replanning.",
+            "_meta": {
+                "provider": f"{provider}-strict-hold",
+                "model": model,
+                "reason": reason,
+                "preview": self._preview_text(raw_text) if raw_text else "",
+                "prompt_preview": self._preview_text(prompt_text),
+                "latency_ms": int((time.perf_counter() - started_at) * 1000),
+            },
+        }
+
     def _build_prompt(self, world: SiliconMatrixWorld, agent: Agent) -> str:
         loop = world.cognitive_loop_state(agent)
         perception = loop["perception"]
@@ -193,6 +288,69 @@ class PromptMixin:
             f"Recent environment feedback: {json.dumps(agent.last_feedback, ensure_ascii=False)}\n"
         )
 
+    def _build_plan_prompt(self, world: SiliconMatrixWorld, agent: Agent, interrupt_reason: str) -> str:
+        loop = world.cognitive_loop_state(agent)
+        compact_state = {
+            "day": world.day,
+            "tick": world.tick,
+            "phase": world.phase_name,
+            "interrupt_reason": interrupt_reason,
+            "self": {
+                "position": [agent.x, agent.y],
+                "energy": agent.energy,
+                "health": agent.health,
+                "sanity": agent.sanity,
+                "boredom": agent.boredom,
+                "mission": agent.mission,
+                "inventory": dict(agent.inventory),
+            },
+            "current_plan": {
+                "task": str(agent.current_plan.get("task", "")),
+                "intent": str(agent.current_plan.get("intent", "")),
+            },
+            "danger": loop["perception"].get("current_hazard", ""),
+            "tile_resource": loop["perception"].get("tile_resource", ""),
+            "nearby_agents": [
+                {
+                    "id": item["id"],
+                    "name": item["name"],
+                    "energy": item["energy"],
+                    "health": item["health"],
+                    "danger": item["danger"],
+                }
+                for item in loop["perception"].get("nearby_agents", [])[:3]
+            ],
+            "nearby_resources": [
+                {
+                    "kind": item["kind"],
+                    "position": item["position"],
+                    "amount": item["amount"],
+                }
+                for item in loop["perception"].get("nearby_resources", [])[:4]
+            ],
+            "active_commitments": [
+                {
+                    "id": item["id"],
+                    "kind": item["kind"],
+                    "status": item["status"],
+                }
+                for item in loop["perception"].get("active_commitments", [])[:3]
+            ],
+            "memories": [item.get("text", "") for item in loop["retrieval"][:2]],
+            "dominant_tensions": loop["motivation"].get("dominant_tensions", [])[:3],
+            "last_feedback": agent.last_feedback,
+        }
+        return (
+            "You are the strategic planning layer of one continuing silicon mind.\n"
+            "Do not control footsteps or frame-by-frame motion.\n"
+            "Output one short-horizon plan that a local executor can carry out for several ticks.\n"
+            "Return JSON only with keys: intent, task, target, expected_ticks, stop_when, speak.\n"
+            "Allowed task values: gather, rest, explore, talk, trade, aid, build, evacuate, move.\n"
+            "Use target.kind for gather, target.position for move/explore, target.agent_id for talk/trade/aid, and target.building for build.\n"
+            "Choose the smallest plan that preserves continuity and responds to the interrupt reason.\n\n"
+            f"Compact state: {json.dumps(compact_state, ensure_ascii=False)}\n"
+        )
+
     @staticmethod
     def _agent_payload(agent: Agent) -> dict[str, Any]:
         return {
@@ -219,6 +377,33 @@ class PromptMixin:
     def _sampling_config(world: SiliconMatrixWorld, agent: Agent) -> dict[str, float]:
         return world.motivation_state(agent)["sampling"]
 
+    @classmethod
+    def _plan_from_decision(cls, decision: dict[str, Any]) -> dict[str, Any]:
+        action_type = str(decision.get("type", "rest"))
+        plan_target: dict[str, Any] = {}
+        if action_type == "move":
+            target = decision.get("target")
+            if isinstance(target, (list, tuple)) and len(target) == 2:
+                plan_target = {"position": [int(target[0]), int(target[1])]}
+        elif action_type == "gather":
+            plan_target = {"kind": "berry"}
+        elif action_type in {"talk", "trade", "aid"}:
+            target = decision.get("target")
+            if isinstance(target, str):
+                plan_target = {"agent_id": target}
+        elif action_type == "build":
+            plan_target = {"building": str(decision.get("building", "marker"))}
+
+        task = action_type if action_type in cls.PLAN_TASKS else "rest"
+        return {
+            "intent": str(decision.get("thought", f"Follow through on {task}.")),
+            "task": task,
+            "target": plan_target,
+            "expected_ticks": 6,
+            "stop_when": "Interrupt on danger, social change, or task completion.",
+            "speak": str(decision.get("speak", "")),
+        }
+
 
 class OllamaMind(PromptMixin):
     def __init__(
@@ -239,7 +424,7 @@ class OllamaMind(PromptMixin):
         started_at = time.perf_counter()
         raw_text = ""
         try:
-            with httpx.Client(timeout=8.0) as client:
+            with httpx.Client(timeout=25.0) as client:
                 response = client.post(
                     f"{self.host}/api/generate",
                     json={
@@ -256,7 +441,9 @@ class OllamaMind(PromptMixin):
                 response.raise_for_status()
                 data = response.json()
                 raw_text = data.get("response", "").strip()
-                parsed = self._extract_json_object(raw_text)
+                if not raw_text:
+                    raw_text = data.get("thinking", "").strip()
+                parsed = self._normalize_action_payload(self._extract_json_object(raw_text))
                 if self._is_valid_action(parsed):
                     parsed["_meta"] = self._success_meta(
                         "ollama", self.model, "llm-json-ok", payload, raw_text, started_at
@@ -278,6 +465,63 @@ class OllamaMind(PromptMixin):
             )
         fallback = self.fallback.decide(world, agent)
         fallback["_meta"] = self._fallback_meta(reason, payload, raw_text, started_at)
+        return fallback
+
+    def plan(self, world: SiliconMatrixWorld, agent: Agent, interrupt_reason: str) -> dict[str, Any]:
+        prompt = self._build_plan_prompt(world, agent, interrupt_reason)
+        started_at = time.perf_counter()
+        raw_text = ""
+        try:
+            with httpx.Client(timeout=70.0) as client:
+                response = client.post(
+                    f"{self.host}/api/chat",
+                    json={
+                        "model": self.model,
+                        "stream": False,
+                        "format": "json",
+                        "messages": [
+                            {
+                                "role": "system",
+                                "content": (
+                                    "Return one compact strategic JSON plan only. "
+                                    "Do not output reasoning. "
+                                    "Keys: intent, task, target, expected_ticks, stop_when, speak."
+                                ),
+                            },
+                            {"role": "user", "content": prompt},
+                        ],
+                        "options": {
+                            "temperature": 0.28,
+                            "repeat_penalty": 1.04,
+                        },
+                    },
+                )
+                response.raise_for_status()
+                data = response.json()
+                message = data.get("message", {})
+                raw_text = str(message.get("content", "") or message.get("thinking", "")).strip()
+                parsed = self._normalize_plan_payload(self._extract_json_object(raw_text))
+                if self._is_valid_plan(parsed):
+                    parsed["_meta"] = self._success_meta(
+                        "ollama", self.model, f"llm-plan-ok:{interrupt_reason}", prompt, raw_text, started_at
+                    )
+                    return parsed
+                reason = f"invalid-plan:{parsed.get('task', 'missing')}"
+        except Exception as exc:
+            reason = self._error_reason("ollama-plan-error", exc)
+            if not raw_text:
+                raw_text = self._response_preview(exc)
+        if self.strict_llm:
+            return self._strict_hold_plan(
+                provider="ollama",
+                model=self.model,
+                reason=reason,
+                prompt_text=prompt,
+                raw_text=raw_text,
+                started_at=started_at,
+            )
+        fallback = self._plan_from_decision(self.fallback.decide(world, agent))
+        fallback["_meta"] = self._fallback_meta(reason, prompt, raw_text, started_at)
         return fallback
 
     def reflect(self, world: SiliconMatrixWorld, agent: Agent) -> dict[str, Any]:
@@ -302,7 +546,7 @@ class OllamaMind(PromptMixin):
         started_at = time.perf_counter()
         raw_text = ""
         try:
-            with httpx.Client(timeout=10.0) as client:
+            with httpx.Client(timeout=35.0) as client:
                 response = client.post(
                     f"{self.host}/api/generate",
                     json={
@@ -317,7 +561,10 @@ class OllamaMind(PromptMixin):
                     },
                 )
                 response.raise_for_status()
-                raw_text = response.json().get("response", "").strip()
+                data = response.json()
+                raw_text = data.get("response", "").strip()
+                if not raw_text:
+                    raw_text = data.get("thinking", "").strip()
                 parsed = self._extract_json_object(raw_text)
                 mission = parsed.get("mission")
                 beliefs = parsed.get("beliefs")
@@ -400,7 +647,7 @@ class OpenAICompatibleMind(PromptMixin):
                 response.raise_for_status()
                 data = response.json()
                 raw_text = data["choices"][0]["message"]["content"].strip()
-                parsed = self._extract_json_object(raw_text)
+                parsed = self._normalize_action_payload(self._extract_json_object(raw_text))
                 if self._is_valid_action(parsed):
                     parsed["_meta"] = self._success_meta(
                         "remote", self.model, "llm-json-ok", prompt, raw_text, started_at
@@ -421,6 +668,63 @@ class OpenAICompatibleMind(PromptMixin):
                 started_at=started_at,
             )
         fallback = self.fallback.decide(world, agent)
+        fallback["_meta"] = self._fallback_meta(reason, prompt, raw_text, started_at)
+        return fallback
+
+    def plan(self, world: SiliconMatrixWorld, agent: Agent, interrupt_reason: str) -> dict[str, Any]:
+        prompt = self._build_plan_prompt(world, agent, interrupt_reason)
+        started_at = time.perf_counter()
+        raw_text = ""
+        try:
+            with httpx.Client(timeout=25.0) as client:
+                response = client.post(
+                    f"{self.base_url}/chat/completions",
+                    headers={
+                        "Authorization": f"Bearer {self.api_key}",
+                        "Content-Type": "application/json",
+                    },
+                    json={
+                        "model": self.model,
+                        "messages": [
+                            {
+                                "role": "system",
+                                "content": (
+                                    "Return one compact strategic JSON plan only. "
+                                    "Keys: intent, task, target, expected_ticks, stop_when, speak. "
+                                    "Do not output reasoning."
+                                ),
+                            },
+                            {"role": "user", "content": prompt},
+                        ],
+                        "temperature": 0.24,
+                        "presence_penalty": 0.16,
+                        "response_format": {"type": "json_object"},
+                    },
+                )
+                response.raise_for_status()
+                data = response.json()
+                raw_text = data["choices"][0]["message"]["content"].strip()
+                parsed = self._normalize_plan_payload(self._extract_json_object(raw_text))
+                if self._is_valid_plan(parsed):
+                    parsed["_meta"] = self._success_meta(
+                        "remote", self.model, f"llm-plan-ok:{interrupt_reason}", prompt, raw_text, started_at
+                    )
+                    return parsed
+                reason = f"invalid-plan:{parsed.get('task', 'missing')}"
+        except Exception as exc:
+            reason = self._error_reason("remote-plan-error", exc)
+            if not raw_text:
+                raw_text = self._response_preview(exc)
+        if self.strict_llm:
+            return self._strict_hold_plan(
+                provider="remote",
+                model=self.model,
+                reason=reason,
+                prompt_text=prompt,
+                raw_text=raw_text,
+                started_at=started_at,
+            )
+        fallback = self._plan_from_decision(self.fallback.decide(world, agent))
         fallback["_meta"] = self._fallback_meta(reason, prompt, raw_text, started_at)
         return fallback
 

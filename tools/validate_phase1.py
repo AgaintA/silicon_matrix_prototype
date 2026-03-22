@@ -12,7 +12,7 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from backend.minds import MindConfig, build_mind
-from backend.simulation import CYCLE_LENGTH, WORLD_HEIGHT, WORLD_WIDTH, build_world
+from backend.simulation import AGENT_NAMES, CYCLE_LENGTH, WORLD_HEIGHT, WORLD_WIDTH, build_world
 
 
 ALLOWED_ACTIONS = {
@@ -30,6 +30,8 @@ ALLOWED_ACTIONS = {
     "decline_aid",
     "spawn",
 }
+
+EXPECTED_AGENT_COUNT = len(AGENT_NAMES)
 
 
 def validate_phase1(days: int, mode: str) -> dict[str, Any]:
@@ -202,7 +204,7 @@ def validate_phase1(days: int, mode: str) -> dict[str, Any]:
                     }
                 )
 
-        if len(world.agents) != 6:
+        if len(world.agents) != EXPECTED_AGENT_COUNT:
             errors.append({"step": step, "type": "agent_count_changed", "count": len(world.agents)})
 
         world.process_commitments()
