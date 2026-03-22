@@ -1,0 +1,72 @@
+{
+  "day": 1,
+  "tick": 109,
+  "phase": "day",
+  "agents": [
+    "A01",
+    "A02",
+    "A03",
+    "A04",
+    "A05",
+    "A06"
+  ],
+  "commitments": [
+    {
+      "id": "commitment-1",
+      "kind": "trade",
+      "proposer_id": "agent-4",
+      "target_id": "agent-3",
+      "offer_item": "wood",
+      "request_item": "berry",
+      "status": "fulfilled",
+      "created_day": 1,
+      "due_day": 2,
+      "accepted_day": 1,
+      "fulfilled_day": 1,
+      "breached_day": null,
+      "declined_day": null
+    },
+    {
+      "id": "commitment-2",
+      "kind": "trade",
+      "proposer_id": "agent-1",
+      "target_id": "agent-3",
+      "offer_item": "stone",
+      "request_item": "wood",
+      "status": "fulfilled",
+      "created_day": 1,
+      "due_day": 2,
+      "accepted_day": 1,
+      "fulfilled_day": 1,
+      "breached_day": null,
+      "declined_day": null
+    },
+    {
+      "id": "commitment-3",
+      "kind": "trade",
+      "proposer_id": "agent-4",
+      "target_id": "agent-1",
+      "offer_item": "wood",
+      "request_item": "stone",
+      "status": "open",
+      "created_day": 1,
+      "due_day": 2,
+      "accepted_day": null,
+      "fulfilled_day": null,
+      "breached_day": null,
+      "declined_day": null
+    }
+  ],
+  "log_head": [
+    "[D01 DAY T109] A06 said: \"This area is unstable. Move out.\"",
+    "[D01 DAY T109] A03 spoke to A02: \"How did your day go?\"",
+    "[D01 DAY T109] A02 spoke to A03: \"Would cooperation make this easier?\"",
+    "[D01 DAY T108] A04 gathered tree.",
+    "[D01 DAY T108] A03 spoke to A02: \"This place could become better than it is now.\"",
+    "[D01 DAY T108] A02 spoke to A03: \"Would cooperation make this easier?\"",
+    "[D01 DAY T107] A06 said: \"This area is unstable. Move out.\"",
+    "[D01 DAY T107] A04 gathered tree.",
+    "[D01 DAY T107] A03 spoke to A02: \"This place could become better than it is now.\"",
+    "[D01 DAY T107] A02 spoke to A03: \"This place could become better than it is now.\""
+  ]
+}

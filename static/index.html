@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Silicon Matrix Prototype</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <h1>Silicon Matrix</h1>
+          <p>Multi-agent mission emergence sandbox</p>
+        </div>
+        <div class="topbar-actions">
+          <div id="phaseBadge" class="badge day">DAY</div>
+          <button id="resetButton">Reset World</button>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="world-panel card">
+          <div class="section-title">
+            <div>
+              <h2>World</h2>
+              <p id="worldMeta">Connecting to backend...</p>
+              <p id="configMeta">mind: loading...</p>
+            </div>
+            <div class="legend">
+              <span><i class="berry"></i> Berry</span>
+              <span><i class="tree"></i> Tree</span>
+              <span><i class="stone"></i> Stone</span>
+              <span><i class="hazard"></i> Hazard</span>
+              <span><i class="camp"></i> Building</span>
+              <span><i class="agent"></i> Agent</span>
+            </div>
+          </div>
+          <div id="providerHealth" class="health-panel">
+            <div class="health-card">
+              <span class="health-label">Provider Health</span>
+              <strong>Waiting for state...</strong>
+            </div>
+          </div>
+          <div id="experimentIntegrity" class="health-panel">
+            <div class="health-card">
+              <span class="health-label">Experiment Integrity</span>
+              <strong>Waiting for config...</strong>
+            </div>
+          </div>
+          <canvas id="worldCanvas" width="840" height="540"></canvas>
+        </section>
+
+        <aside class="sidebar">
+          <section class="card">
+            <div class="section-title compact">
+              <h2>Selected Agent</h2>
+              <span id="agentCount">0 agents</span>
+            </div>
+            <div id="agentDetails" class="agent-details empty">
+              Click an agent on the map to inspect its internal state.
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="section-title compact">
+              <h2>Dialogue and Events</h2>
+            </div>
+            <div id="logList" class="log-list"></div>
+          </section>
+        </aside>
+      </main>
+
+      <section class="card atlas-panel">
+        <div class="section-title compact">
+          <h2>Motivation Heatmap</h2>
+          <span id="heatmapMeta">Whole-system tension averages</span>
+        </div>
+        <div id="motivationHeatmap" class="heatmap-grid">
+          <div class="atlas-card">Waiting for state...</div>
+        </div>
+      </section>
+
+      <section class="card atlas-panel">
+        <div class="section-title compact">
+          <h2>Mission Atlas</h2>
+          <span>Whole-system role emergence</span>
+        </div>
+        <div id="missionAtlas" class="atlas-grid">
+          <div class="atlas-card">Waiting for state...</div>
+        </div>
+      </section>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+  </html>

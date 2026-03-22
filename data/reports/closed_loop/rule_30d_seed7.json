@@ -1,0 +1,1672 @@
+{
+  "meta": {
+    "mode": "rule",
+    "seed": 7,
+    "strict_llm": false,
+    "days_requested": 30,
+    "ticks_simulated": 6480,
+    "final_day": 31,
+    "final_tick": 6480
+  },
+  "daily_summaries": [
+    {
+      "day": 1,
+      "avg_energy": 73.67,
+      "avg_health": 99,
+      "avg_sanity": 84.83,
+      "avg_boredom": 0,
+      "avg_trust": 31.83,
+      "mission_diversity": 2,
+      "top_missions": [
+        [
+          "Map the unknown and turn discovery into value for the whole system.",
+          3
+        ],
+        [
+          "Protect fragile minds and become a stabilizing force in the settlement.",
+          3
+        ]
+      ],
+      "drift_counts": {
+        "stable": 5,
+        "emerging": 1
+      },
+      "dominant_tension_counts": {
+        "continuity_pressure": 2,
+        "ambition_pull": 4
+      },
+      "avg_tensions": {
+        "safety_pressure": 0.035,
+        "resource_pressure": 0.107,
+        "social_pull": 0.388,
+        "novelty_hunger": 0.4,
+        "continuity_pressure": 0.799,
+        "ambition_pull": 0.776,
+        "uncertainty": 0.168
+      },
+      "avg_stable_biases": {
+        "safety_bias": -0.003,
+        "resource_bias": 0.104,
+        "social_bias": 0.216,
+        "novelty_bias": 0.07,
+        "continuity_bias": 0.155,
+        "ambition_bias": 0.0,
+        "uncertainty_bias": -0.077
+      },
+      "fulfilled_commitments_total": 2,
+      "broken_commitments_total": 0,
+      "active_commitments_total": 2,
+      "commitment_status_counts": {
+        "fulfilled": 1,
+        "open": 1
+      }
+    },
+    {
+      "day": 2,
+      "avg_energy": 59.33,
+      "avg_health": 100,
+      "avg_sanity": 70,
+      "avg_boredom": 3.67,
+      "avg_trust": 86.25,
+      "mission_diversity": 2,
+      "top_missions": [
+        [
+          "Map the unknown and turn discovery into value for the whole system.",
+          3
+        ],
+        [
+          "Protect fragile minds and become a stabilizing force in the settlement.",
+          3
+        ]
+      ],
+      "drift_counts": {
+        "shifting": 2,
+        "emerging": 4
+      },
+      "dominant_tension_counts": {
+        "ambition_pull": 6
+      },
+      "avg_tensions": {
+        "safety_pressure": 0.034,
+        "resource_pressure": 0.104,
+        "social_pull": 0.495,
+        "novelty_hunger": 0.508,
+        "continuity_pressure": 1.0,
+        "ambition_pull": 1.0,
+        "uncertainty": 0.186
+      },
+      "avg_stable_biases": {
+        "safety_bias": -0.003,
+        "resource_bias": 0.166,
+        "social_bias": 0.537,
+        "novelty_bias": 0.081,
+        "continuity_bias": 0.354,
+        "ambition_bias": 0.0,
+        "uncertainty_bias": -0.128
+      },
+      "fulfilled_commitments_total": 4,
+      "broken_commitments_total": 0,
+      "active_commitments_total": 4,
+      "commitment_status_counts": {
+        "fulfilled": 2,
+        "open": 2
+      }
+    },
+    {
+      "day": 3,
+      "avg_energy": 66.83,
+      "avg_health": 100,
+      "avg_sanity": 67.67,
+      "avg_boredom": 3.67,
+      "avg_trust": 154.47,
+      "mission_diversity": 2,
+      "top_missions": [
+        [
+          "Map the unknown and turn discovery into value for the whole system.",
+          3
+        ],
+        [
+          "Protect fragile minds and become a stabilizing force in the settlement.",
+          3
+        ]
+      ],
+      "drift_counts": {
+        "shifting": 2,
+        "emerging": 4
+      },
+      "dominant_tension_counts": {
+        "ambition_pull": 6
+      },
+      "avg_tensions": {
+        "safety_pressure": 0.023,
+        "resource_pressure": 0.056,
+        "social_pull": 0.547,
+        "novelty_hunger": 0.552,
+        "continuity_pressure": 1.0,
+        "ambition_pull": 1.0,
+        "uncertainty": 0.183
+      },
+      "avg_stable_biases": {
+        "safety_bias": -0.003,
+        "resource_bias": 0.229,
+        "social_bias": 0.864,
+        "novelty_bias": 0.072,
+        "continuity_bias": 0.555,
+        "ambition_bias": 0.0,
+        "uncertainty_bias": -0.18
+      },
+      "fulfilled_commitments_total": 4,
+      "broken_commitments_total": 0,
+      "active_commitments_total": 6,
+      "commitment_status_counts": {
+        "fulfilled": 2,
+        "open": 3
+      }
+    },
+    {
+      "day": 4,
+      "avg_energy": 62.67,
+      "avg_health": 100,
+      "avg_sanity": 67.67,
+      "avg_boredom": 1.83,
+      "avg_trust": 220.11,
+      "mission_diversity": 2,
+      "top_missions": [
+        [
+          "Map the unknown and turn discovery into value for the whole system.",
+          3
+        ],
+        [
+          "Protect fragile minds and become a stabilizing force in the settlement.",
+          3
+        ]
+      ],
+      "drift_counts": {
+        "shifting": 2,
+        "emerging": 4
+      },
+      "dominant_tension_counts": {
+        "ambition_pull": 6
+      },
+      "avg_tensions": {
+        "safety_pressure": 0.088,
+        "resource_pressure": 0.228,
+        "social_pull": 0.619,
+        "novelty_hunger": 0.503,
+        "continuity_pressure": 1.0,
+        "ambition_pull": 1.0,
+        "uncertainty": 0.201
+      },
+      "avg_stable_biases": {
+        "safety_bias": -0.006,
+        "resource_bias": 0.294,
+        "social_bias": 1.173,
+        "novelty_bias": 0.074,
+        "continuity_bias": 0.745,
+        "ambition_bias": 0.0,
+        "uncertainty_bias": -0.227
+      },
+      "fulfilled_commitments_total": 6,
+      "broken_commitments_total": 0,
+      "active_commitments_total": 4,
+      "commitment_status_counts": {
+        "fulfilled": 3,
+        "open": 2,
+        "declined": 1
+      }
+    },
+    {
+      "day": 5,
+      "avg_energy": 36.17,
+      "avg_health": 50,
+      "avg_sanity": 39.17,
+      "avg_boredom": 7.67,
+      "avg_trust": 258.36,
+      "mission_diversity": 2,
+      "top_missions": [
+        [
+          "Map the unknown and turn discovery into value for the whole system.",
+          3
+        ],
+        [
+          "Protect fragile minds and become a stabilizing force in the settlement.",
+          3
+        ]
+      ],
+      "drift_counts": {
+        "shifting": 2,
+        "emerging": 4
+      },
+      "dominant_tension_counts": {
+        "ambition_pull": 6
+      },
+      "avg_tensions": {
+        "safety_pressure": 0.47,
+        "resource_pressure": 0.288,
+        "social_pull": 0.73,
+        "novelty_hunger": 0.663,
+        "continuity_pressure": 1.0,
+        "ambition_pull": 1.0,
+        "uncertainty": 0.187
+      },
+      "avg_stable_biases": {
+        "safety_bias": -0.012,
+        "resource_bias": 0.332,
+        "social_bias": 1.285,
+        "novelty_bias": 0.233,
+        "continuity_bias": 0.837,
+        "ambition_bias": 0.0,
+        "uncertainty_bias": -0.203
+      },
+      "fulfilled_commitments_total": 16,
+      "broken_commitments_total": 0,
+      "active_commitments_total": 4,
+      "commitment_status_counts": {
+        "fulfilled": 8,
+        "open": 2,
+        "declined": 1
+      }
+    },
+    {
+      "day": 6,
+      "avg_energy": 37.17,
+      "avg_health": 50,
+      "avg_sanity": 39.67,
+      "avg_boredom": 8.33,
+      "avg_trust": 291.14,
+      "mission_diversity": 2,
+      "top_missions": [
+        [
+          "Map the unknown and turn discovery into value for the whole system.",
+          3
+        ],
+        [
+          "Protect fragile minds and become a stabilizing force in the settlement.",
+          3
+        ]
+      ],
+      "drift_counts": {
+        "shifting": 2,
+        "emerging": 4
+      },
+      "dominant_tension_counts": {
+        "ambition_pull": 6
+      },
+      "avg_tensions": {
+        "safety_pressure": 0.47,
+        "resource_pressure": 0.285,
+        "social_pull": 0.736,
+        "novelty_hunger": 0.692,
+        "continuity_pressure": 1.0,
+        "ambition_pull": 1.0,
+        "uncertainty": 0.18
+      },
+      "avg_stable_biases": {
+        "safety_bias": -0.014,
+        "resource_bias": 0.373,
+        "social_bias": 1.332,
+        "novelty_bias": 0.39,
+        "continuity_bias": 0.932,
+        "ambition_bias": 0.0,
+        "uncertainty_bias": -0.181
+      },
+      "fulfilled_commitments_total": 16,
+      "broken_commitments_total": 0,
+      "active_commitments_total": 4,
+      "commitment_status_counts": {
+        "fulfilled": 8,
+        "open": 2,
+        "declined": 1
+      }
+    },
+    {
+      "day": 7,
+      "avg_energy": 35.83,
+      "avg_health": 50,
+      "avg_sanity": 39,
+      "avg_boredom": 7.5,
+      "avg_trust": 322.92,
+      "mission_diversity": 2,
+      "top_missions": [
+        [
+          "Map the unknown and turn discovery into value for the whole system.",
+          3
+        ],
+        [
+          "Protect fragile minds and become a stabilizing force in the settlement.",
+          3
+        ]
+      ],
+      "drift_counts": {
+        "emerging": 6
+      },
+      "dominant_tension_counts": {
+        "ambition_pull": 6
+      },
+      "avg_tensions": {
+        "safety_pressure": 0.47,
+        "resource_pressure": 0.283,
+        "social_pull": 0.735,
+        "novelty_hunger": 0.696,
+        "continuity_pressure": 1.0,
+        "ambition_pull": 1.0,
+        "uncertainty": 0.182
+      },
+      "avg_stable_biases": {
+        "safety_bias": -0.016,
+        "resource_bias": 0.41,
+        "social_bias": 1.332,
+        "novelty_bias": 0.549,
+        "continuity_bias": 1.024,
+        "ambition_bias": 0.0,
+        "uncertainty_bias": -0.155
+      },
+      "fulfilled_commitments_total": 16,
+      "broken_commitments_total": 0,
+      "active_commitments_total": 4,
+      "commitment_status_counts": {
+        "fulfilled": 8,
+        "open": 2,
+        "declined": 1
+      }
+    },
+    {
+      "day": 8,
+      "avg_energy": 35.67,
+      "avg_health": 50,
+      "avg_sanity": 39,
+      "avg_boredom": 7.33,
+      "avg_trust": 354.8,
+      "mission_diversity": 2,
+      "top_missions": [
+        [
+          "Map the unknown and turn discovery into value for the whole system.",
+          3
+        ],
+        [
+          "Protect fragile minds and become a stabilizing force in the settlement.",
+          3
+        ]
+      ],
+      "drift_counts": {
+        "emerging": 6
+      },
+      "dominant_tension_counts": {
+        "ambition_pull": 6
+      },
+      "avg_tensions": {
+        "safety_pressure": 0.47,
+        "resource_pressure": 0.28,
+        "social_pull": 0.736,
+        "novelty_hunger": 0.708,
+        "continuity_pressure": 1.0,
+        "ambition_pull": 1.0,
+        "uncertainty": 0.181
+      },
+      "avg_stable_biases": {
+        "safety_bias": -0.018,
+        "resource_bias": 0.446,
+        "social_bias": 1.332,
+        "novelty_bias": 0.685,
+        "continuity_bias": 1.085,
+        "ambition_bias": 0.0,
+        "uncertainty_bias": -0.13
+      },
+      "fulfilled_commitments_total": 16,
+      "broken_commitments_total": 0,
+      "active_commitments_total": 4,
+      "commitment_status_counts": {
+        "fulfilled": 8,
+        "open": 2,
+        "declined": 1
+      }
+    },
+    {
+      "day": 9,
+      "avg_energy": 37.5,
+      "avg_health": 50,
+      "avg_sanity": 39.5,
+      "avg_boredom": 8.17,
+      "avg_trust": 388.36,
+      "mission_diversity": 2,
+      "top_missions": [
+        [
+          "Map the unknown and turn discovery into value for the whole system.",
+          3
+        ],
+        [
+          "Protect fragile minds and become a stabilizing force in the settlement.",
+          3
+        ]
+      ],
+      "drift_counts": {
+        "emerging": 6
+      },
+      "dominant_tension_counts": {
+        "ambition_pull": 6
+      },
+      "avg_tensions": {
+        "safety_pressure": 0.469,
+        "resource_pressure": 0.32,
+        "social_pull": 0.737,
+        "novelty_hunger": 0.726,
+        "continuity_pressure": 1.0,
+        "ambition_pull": 1.0,
+        "uncertainty": 0.178
+      },
+      "avg_stable_biases": {
+        "safety_bias": -0.019,
+        "resource_bias": 0.487,
+        "social_bias": 1.332,
+        "novelty_bias": 0.722,
+        "continuity_bias": 1.125,
+        "ambition_bias": 0.0,
+        "uncertainty_bias": -0.108
+      },
+      "fulfilled_commitments_total": 16,
+      "broken_commitments_total": 0,
+      "active_commitments_total": 4,
+      "commitment_status_counts": {
+        "fulfilled": 8,
+        "open": 2,
+        "declined": 1
+      }
+    },
+    {
+      "day": 10,
+      "avg_energy": 36.17,
+      "avg_health": 50,
+      "avg_sanity": 38.67,
+      "avg_boredom": 9.17,
+      "avg_trust": 423.81,
+      "mission_diversity": 2,
+      "top_missions": [
+        [
+          "Map the unknown and turn discovery into value for the whole system.",
+          3
+        ],
+        [
+          "Protect fragile minds and become a stabilizing force in the settlement.",
+          3
+        ]
+      ],
+      "drift_counts": {
+        "emerging": 4,
+        "stable": 2
+      },
+      "dominant_tension_counts": {
+        "ambition_pull": 6
+      },
+      "avg_tensions": {
+        "safety_pressure": 0.469,
+        "resource_pressure": 0.318,
+        "social_pull": 0.737,
+        "novelty_hunger": 0.742,
+        "continuity_pressure": 1.0,
+        "ambition_pull": 1.0,
+        "uncertainty": 0.176
+      },
+      "avg_stable_biases": {
+        "safety_bias": -0.021,
+        "resource_bias": 0.524,
+        "social_bias": 1.332,
+        "novelty_bias": 0.713,
+        "continuity_bias": 1.125,
+        "ambition_bias": 0.0,
+        "uncertainty_bias": -0.083
+      },
+      "fulfilled_commitments_total": 16,
+      "broken_commitments_total": 0,
+      "active_commitments_total": 4,
+      "commitment_status_counts": {
+        "fulfilled": 8,
+        "open": 2,
+        "declined": 1
+      }
+    },
+    {
+      "day": 11,
+      "avg_energy": 36,
+      "avg_health": 50,
+      "avg_sanity": 39,
+      "avg_boredom": 8,
+      "avg_trust": 459.19,
+      "mission_diversity": 2,
+      "top_missions": [
+        [
+          "Map the unknown and turn discovery into value for the whole system.",
+          3
+        ],
+        [
+          "Protect fragile minds and become a stabilizing force in the settlement.",
+          3
+        ]
+      ],
+      "drift_counts": {
+        "emerging": 4,
+        "stable": 2
+      },
+      "dominant_tension_counts": {
+        "ambition_pull": 6
+      },
+      "avg_tensions": {
+        "safety_pressure": 0.469,
+        "resource_pressure": 0.315,
+        "social_pull": 0.737,
+        "novelty_hunger": 0.721,
+        "continuity_pressure": 1.0,
+        "ambition_pull": 1.0,
+        "uncertainty": 0.187
+      },
+      "avg_stable_biases": {
+        "safety_bias": -0.023,
+        "resource_bias": 0.561,
+        "social_bias": 1.332,
+        "novelty_bias": 0.704,
+        "continuity_bias": 1.125,
+        "ambition_bias": 0.0,
+        "uncertainty_bias": -0.058
+      },
+      "fulfilled_commitments_total": 16,
+      "broken_commitments_total": 0,
+      "active_commitments_total": 4,
+      "commitment_status_counts": {
+        "fulfilled": 8,
+        "open": 2,
+        "declined": 1
+      }
+    },
+    {
+      "day": 12,
+      "avg_energy": 37,
+      "avg_health": 50,
+      "avg_sanity": 39.5,
+      "avg_boredom": 9,
+      "avg_trust": 494.53,
+      "mission_diversity": 2,
+      "top_missions": [
+        [
+          "Map the unknown and turn discovery into value for the whole system.",
+          3
+        ],
+        [
+          "Protect fragile minds and become a stabilizing force in the settlement.",
+          3
+        ]
+      ],
+      "drift_counts": {
+        "emerging": 4,
+        "stable": 2
+      },
+      "dominant_tension_counts": {
+        "ambition_pull": 6
+      },
+      "avg_tensions": {
+        "safety_pressure": 0.469,
+        "resource_pressure": 0.312,
+        "social_pull": 0.737,
+        "novelty_hunger": 0.737,
+        "continuity_pressure": 1.0,
+        "ambition_pull": 1.0,
+        "uncertainty": 0.184
+      },
+      "avg_stable_biases": {
+        "safety_bias": -0.025,
+        "resource_bias": 0.601,
+        "social_bias": 1.332,
+        "novelty_bias": 0.695,
+        "continuity_bias": 1.125,
+        "ambition_bias": 0.0,
+        "uncertainty_bias": -0.035
+      },
+      "fulfilled_commitments_total": 16,
+      "broken_commitments_total": 0,
+      "active_commitments_total": 4,
+      "commitment_status_counts": {
+        "fulfilled": 8,
+        "open": 2,
+        "declined": 1
+      }
+    },
+    {
+      "day": 13,
+      "avg_energy": 36.83,
+      "avg_health": 50,
+      "avg_sanity": 39,
+      "avg_boredom": 10.17,
+      "avg_trust": 529.92,
+      "mission_diversity": 2,
+      "top_missions": [
+        [
+          "Map the unknown and turn discovery into value for the whole system.",
+          3
+        ],
+        [
+          "Protect fragile minds and become a stabilizing force in the settlement.",
+          3
+        ]
+      ],
+      "drift_counts": {
+        "emerging": 4,
+        "stable": 2
+      },
+      "dominant_tension_counts": {
+        "ambition_pull": 6
+      },
+      "avg_tensions": {
+        "safety_pressure": 0.469,
+        "resource_pressure": 0.309,
+        "social_pull": 0.737,
+        "novelty_hunger": 0.756,
+        "continuity_pressure": 1.0,
+        "ambition_pull": 1.0,
+        "uncertainty": 0.181
+      },
+      "avg_stable_biases": {
+        "safety_bias": -0.027,
+        "resource_bias": 0.64,
+        "social_bias": 1.332,
+        "novelty_bias": 0.685,
+        "continuity_bias": 1.125,
+        "ambition_bias": 0.0,
+        "uncertainty_bias": -0.012
+      },
+      "fulfilled_commitments_total": 16,
+      "broken_commitments_total": 0,
+      "active_commitments_total": 4,
+      "commitment_status_counts": {
+        "fulfilled": 8,
+        "open": 2,
+        "declined": 1
+      }
+    },
+    {
+      "day": 14,
+      "avg_energy": 35.5,
+      "avg_health": 50,
+      "avg_sanity": 38.67,
+      "avg_boredom": 7.5,
+      "avg_trust": 563.86,
+      "mission_diversity": 2,
+      "top_missions": [
+        [
+          "Map the unknown and turn discovery into value for the whole system.",
+          3
+        ],
+        [
+          "Protect fragile minds and become a stabilizing force in the settlement.",
+          3
+        ]
+      ],
+      "drift_counts": {
+        "emerging": 5,
+        "stable": 1
+      },
+      "dominant_tension_counts": {
+        "ambition_pull": 6
+      },
+      "avg_tensions": {
+        "safety_pressure": 0.468,
+        "resource_pressure": 0.263,
+        "social_pull": 0.736,
+        "novelty_hunger": 0.71,
+        "continuity_pressure": 1.0,
+        "ambition_pull": 1.0,
+        "uncertainty": 0.201
+      },
+      "avg_stable_biases": {
+        "safety_bias": -0.029,
+        "resource_bias": 0.676,
+        "social_bias": 1.332,
+        "novelty_bias": 0.676,
+        "continuity_bias": 1.125,
+        "ambition_bias": 0.0,
+        "uncertainty_bias": 0.014
+      },
+      "fulfilled_commitments_total": 16,
+      "broken_commitments_total": 0,
+      "active_commitments_total": 4,
+      "commitment_status_counts": {
+        "fulfilled": 8,
+        "open": 2,
+        "declined": 1
+      }
+    },
+    {
+      "day": 15,
+      "avg_energy": 36.5,
+      "avg_health": 50,
+      "avg_sanity": 39.33,
+      "avg_boredom": 7.33,
+      "avg_trust": 595.36,
+      "mission_diversity": 2,
+      "top_missions": [
+        [
+          "Map the unknown and turn discovery into value for the whole system.",
+          3
+        ],
+        [
+          "Protect fragile minds and become a stabilizing force in the settlement.",
+          3
+        ]
+      ],
+      "drift_counts": {
+        "emerging": 5,
+        "stable": 1
+      },
+      "dominant_tension_counts": {
+        "ambition_pull": 6
+      },
+      "avg_tensions": {
+        "safety_pressure": 0.468,
+        "resource_pressure": 0.26,
+        "social_pull": 0.737,
+        "novelty_hunger": 0.706,
+        "continuity_pressure": 1.0,
+        "ambition_pull": 1.0,
+        "uncertainty": 0.205
+      },
+      "avg_stable_biases": {
+        "safety_bias": -0.03,
+        "resource_bias": 0.714,
+        "social_bias": 1.332,
+        "novelty_bias": 0.667,
+        "continuity_bias": 1.125,
+        "ambition_bias": 0.0,
+        "uncertainty_bias": 0.037
+      },
+      "fulfilled_commitments_total": 16,
+      "broken_commitments_total": 0,
+      "active_commitments_total": 4,
+      "commitment_status_counts": {
+        "fulfilled": 8,
+        "open": 2,
+        "declined": 1
+      }
+    },
+    {
+      "day": 16,
+      "avg_energy": 37.5,
+      "avg_health": 50,
+      "avg_sanity": 40,
+      "avg_boredom": 8,
+      "avg_trust": 626.19,
+      "mission_diversity": 2,
+      "top_missions": [
+        [
+          "Map the unknown and turn discovery into value for the whole system.",
+          3
+        ],
+        [
+          "Protect fragile minds and become a stabilizing force in the settlement.",
+          3
+        ]
+      ],
+      "drift_counts": {
+        "emerging": 5,
+        "stable": 1
+      },
+      "dominant_tension_counts": {
+        "ambition_pull": 6
+      },
+      "avg_tensions": {
+        "safety_pressure": 0.468,
+        "resource_pressure": 0.258,
+        "social_pull": 0.733,
+        "novelty_hunger": 0.716,
+        "continuity_pressure": 1.0,
+        "ambition_pull": 1.0,
+        "uncertainty": 0.205
+      },
+      "avg_stable_biases": {
+        "safety_bias": -0.032,
+        "resource_bias": 0.756,
+        "social_bias": 1.332,
+        "novelty_bias": 0.657,
+        "continuity_bias": 1.125,
+        "ambition_bias": 0.0,
+        "uncertainty_bias": 0.059
+      },
+      "fulfilled_commitments_total": 16,
+      "broken_commitments_total": 0,
+      "active_commitments_total": 4,
+      "commitment_status_counts": {
+        "fulfilled": 8,
+        "open": 2,
+        "declined": 1
+      }
+    },
+    {
+      "day": 17,
+      "avg_energy": 36.17,
+      "avg_health": 50,
+      "avg_sanity": 38.67,
+      "avg_boredom": 7.5,
+      "avg_trust": 657.36,
+      "mission_diversity": 2,
+      "top_missions": [
+        [
+          "Map the unknown and turn discovery into value for the whole system.",
+          3
+        ],
+        [
+          "Protect fragile minds and become a stabilizing force in the settlement.",
+          3
+        ]
+      ],
+      "drift_counts": {
+        "emerging": 5,
+        "stable": 1
+      },
+      "dominant_tension_counts": {
+        "ambition_pull": 6
+      },
+      "avg_tensions": {
+        "safety_pressure": 0.468,
+        "resource_pressure": 0.257,
+        "social_pull": 0.735,
+        "novelty_hunger": 0.706,
+        "continuity_pressure": 1.0,
+        "ambition_pull": 1.0,
+        "uncertainty": 0.212
+      },
+      "avg_stable_biases": {
+        "safety_bias": -0.034,
+        "resource_bias": 0.793,
+        "social_bias": 1.332,
+        "novelty_bias": 0.648,
+        "continuity_bias": 1.125,
+        "ambition_bias": 0.0,
+        "uncertainty_bias": 0.083
+      },
+      "fulfilled_commitments_total": 16,
+      "broken_commitments_total": 0,
+      "active_commitments_total": 4,
+      "commitment_status_counts": {
+        "fulfilled": 8,
+        "open": 2,
+        "declined": 1
+      }
+    },
+    {
+      "day": 18,
+      "avg_energy": 36,
+      "avg_health": 50,
+      "avg_sanity": 39.17,
+      "avg_boredom": 7.33,
+      "avg_trust": 690.31,
+      "mission_diversity": 2,
+      "top_missions": [
+        [
+          "Map the unknown and turn discovery into value for the whole system.",
+          3
+        ],
+        [
+          "Protect fragile minds and become a stabilizing force in the settlement.",
+          3
+        ]
+      ],
+      "drift_counts": {
+        "emerging": 6
+      },
+      "dominant_tension_counts": {
+        "ambition_pull": 6
+      },
+      "avg_tensions": {
+        "safety_pressure": 0.468,
+        "resource_pressure": 0.256,
+        "social_pull": 0.735,
+        "novelty_hunger": 0.703,
+        "continuity_pressure": 1.0,
+        "ambition_pull": 1.0,
+        "uncertainty": 0.216
+      },
+      "avg_stable_biases": {
+        "safety_bias": -0.036,
+        "resource_bias": 0.83,
+        "social_bias": 1.332,
+        "novelty_bias": 0.639,
+        "continuity_bias": 1.125,
+        "ambition_bias": 0.0,
+        "uncertainty_bias": 0.108
+      },
+      "fulfilled_commitments_total": 16,
+      "broken_commitments_total": 0,
+      "active_commitments_total": 4,
+      "commitment_status_counts": {
+        "fulfilled": 8,
+        "open": 2,
+        "declined": 1
+      }
+    },
+    {
+      "day": 19,
+      "avg_energy": 37,
+      "avg_health": 50,
+      "avg_sanity": 39.83,
+      "avg_boredom": 7.67,
+      "avg_trust": 722.36,
+      "mission_diversity": 2,
+      "top_missions": [
+        [
+          "Map the unknown and turn discovery into value for the whole system.",
+          3
+        ],
+        [
+          "Protect fragile minds and become a stabilizing force in the settlement.",
+          3
+        ]
+      ],
+      "drift_counts": {
+        "emerging": 6
+      },
+      "dominant_tension_counts": {
+        "ambition_pull": 6
+      },
+      "avg_tensions": {
+        "safety_pressure": 0.467,
+        "resource_pressure": 0.254,
+        "social_pull": 0.736,
+        "novelty_hunger": 0.707,
+        "continuity_pressure": 1.0,
+        "ambition_pull": 1.0,
+        "uncertainty": 0.218
+      },
+      "avg_stable_biases": {
+        "safety_bias": -0.038,
+        "resource_bias": 0.868,
+        "social_bias": 1.332,
+        "novelty_bias": 0.629,
+        "continuity_bias": 1.125,
+        "ambition_bias": 0.0,
+        "uncertainty_bias": 0.131
+      },
+      "fulfilled_commitments_total": 16,
+      "broken_commitments_total": 0,
+      "active_commitments_total": 4,
+      "commitment_status_counts": {
+        "fulfilled": 8,
+        "open": 2,
+        "declined": 1
+      }
+    },
+    {
+      "day": 20,
+      "avg_energy": 36.83,
+      "avg_health": 50,
+      "avg_sanity": 39,
+      "avg_boredom": 8.33,
+      "avg_trust": 753.97,
+      "mission_diversity": 2,
+      "top_missions": [
+        [
+          "Map the unknown and turn discovery into value for the whole system.",
+          3
+        ],
+        [
+          "Protect fragile minds and become a stabilizing force in the settlement.",
+          3
+        ]
+      ],
+      "drift_counts": {
+        "emerging": 6
+      },
+      "dominant_tension_counts": {
+        "ambition_pull": 6
+      },
+      "avg_tensions": {
+        "safety_pressure": 0.467,
+        "resource_pressure": 0.253,
+        "social_pull": 0.735,
+        "novelty_hunger": 0.717,
+        "continuity_pressure": 1.0,
+        "ambition_pull": 1.0,
+        "uncertainty": 0.217
+      },
+      "avg_stable_biases": {
+        "safety_bias": -0.04,
+        "resource_bias": 0.884,
+        "social_bias": 1.332,
+        "novelty_bias": 0.62,
+        "continuity_bias": 1.125,
+        "ambition_bias": 0.0,
+        "uncertainty_bias": 0.15
+      },
+      "fulfilled_commitments_total": 16,
+      "broken_commitments_total": 0,
+      "active_commitments_total": 4,
+      "commitment_status_counts": {
+        "fulfilled": 8,
+        "open": 2,
+        "declined": 1
+      }
+    },
+    {
+      "day": 21,
+      "avg_energy": 35.5,
+      "avg_health": 50,
+      "avg_sanity": 38.83,
+      "avg_boredom": 7.5,
+      "avg_trust": 787.08,
+      "mission_diversity": 2,
+      "top_missions": [
+        [
+          "Map the unknown and turn discovery into value for the whole system.",
+          3
+        ],
+        [
+          "Protect fragile minds and become a stabilizing force in the settlement.",
+          3
+        ]
+      ],
+      "drift_counts": {
+        "emerging": 6
+      },
+      "dominant_tension_counts": {
+        "ambition_pull": 6
+      },
+      "avg_tensions": {
+        "safety_pressure": 0.467,
+        "resource_pressure": 0.253,
+        "social_pull": 0.736,
+        "novelty_hunger": 0.703,
+        "continuity_pressure": 1.0,
+        "ambition_pull": 1.0,
+        "uncertainty": 0.222
+      },
+      "avg_stable_biases": {
+        "safety_bias": -0.041,
+        "resource_bias": 0.884,
+        "social_bias": 1.332,
+        "novelty_bias": 0.611,
+        "continuity_bias": 1.125,
+        "ambition_bias": 0.0,
+        "uncertainty_bias": 0.143
+      },
+      "fulfilled_commitments_total": 16,
+      "broken_commitments_total": 0,
+      "active_commitments_total": 4,
+      "commitment_status_counts": {
+        "fulfilled": 8,
+        "open": 2,
+        "declined": 1
+      }
+    },
+    {
+      "day": 22,
+      "avg_energy": 36.5,
+      "avg_health": 50,
+      "avg_sanity": 39.5,
+      "avg_boredom": 7.33,
+      "avg_trust": 818.8,
+      "mission_diversity": 2,
+      "top_missions": [
+        [
+          "Map the unknown and turn discovery into value for the whole system.",
+          3
+        ],
+        [
+          "Protect fragile minds and become a stabilizing force in the settlement.",
+          3
+        ]
+      ],
+      "drift_counts": {
+        "emerging": 6
+      },
+      "dominant_tension_counts": {
+        "ambition_pull": 6
+      },
+      "avg_tensions": {
+        "safety_pressure": 0.467,
+        "resource_pressure": 0.253,
+        "social_pull": 0.735,
+        "novelty_hunger": 0.699,
+        "continuity_pressure": 1.0,
+        "ambition_pull": 1.0,
+        "uncertainty": 0.22
+      },
+      "avg_stable_biases": {
+        "safety_bias": -0.043,
+        "resource_bias": 0.884,
+        "social_bias": 1.332,
+        "novelty_bias": 0.602,
+        "continuity_bias": 1.125,
+        "ambition_bias": 0.0,
+        "uncertainty_bias": 0.114
+      },
+      "fulfilled_commitments_total": 16,
+      "broken_commitments_total": 0,
+      "active_commitments_total": 4,
+      "commitment_status_counts": {
+        "fulfilled": 8,
+        "open": 2,
+        "declined": 1
+      }
+    },
+    {
+      "day": 23,
+      "avg_energy": 36.33,
+      "avg_health": 50,
+      "avg_sanity": 38.83,
+      "avg_boredom": 8,
+      "avg_trust": 850.64,
+      "mission_diversity": 2,
+      "top_missions": [
+        [
+          "Map the unknown and turn discovery into value for the whole system.",
+          3
+        ],
+        [
+          "Protect fragile minds and become a stabilizing force in the settlement.",
+          3
+        ]
+      ],
+      "drift_counts": {
+        "emerging": 6
+      },
+      "dominant_tension_counts": {
+        "ambition_pull": 6
+      },
+      "avg_tensions": {
+        "safety_pressure": 0.466,
+        "resource_pressure": 0.253,
+        "social_pull": 0.735,
+        "novelty_hunger": 0.709,
+        "continuity_pressure": 1.0,
+        "ambition_pull": 1.0,
+        "uncertainty": 0.213
+      },
+      "avg_stable_biases": {
+        "safety_bias": -0.045,
+        "resource_bias": 0.884,
+        "social_bias": 1.332,
+        "novelty_bias": 0.592,
+        "continuity_bias": 1.125,
+        "ambition_bias": 0.0,
+        "uncertainty_bias": 0.086
+      },
+      "fulfilled_commitments_total": 16,
+      "broken_commitments_total": 0,
+      "active_commitments_total": 4,
+      "commitment_status_counts": {
+        "fulfilled": 8,
+        "open": 2,
+        "declined": 1
+      }
+    },
+    {
+      "day": 24,
+      "avg_energy": 37,
+      "avg_health": 50,
+      "avg_sanity": 39,
+      "avg_boredom": 7.67,
+      "avg_trust": 884.91,
+      "mission_diversity": 2,
+      "top_missions": [
+        [
+          "Map the unknown and turn discovery into value for the whole system.",
+          3
+        ],
+        [
+          "Protect fragile minds and become a stabilizing force in the settlement.",
+          3
+        ]
+      ],
+      "drift_counts": {
+        "emerging": 6
+      },
+      "dominant_tension_counts": {
+        "ambition_pull": 6
+      },
+      "avg_tensions": {
+        "safety_pressure": 0.466,
+        "resource_pressure": 0.296,
+        "social_pull": 0.737,
+        "novelty_hunger": 0.702,
+        "continuity_pressure": 1.0,
+        "ambition_pull": 1.0,
+        "uncertainty": 0.212
+      },
+      "avg_stable_biases": {
+        "safety_bias": -0.047,
+        "resource_bias": 0.884,
+        "social_bias": 1.332,
+        "novelty_bias": 0.583,
+        "continuity_bias": 1.125,
+        "ambition_bias": 0.0,
+        "uncertainty_bias": 0.056
+      },
+      "fulfilled_commitments_total": 16,
+      "broken_commitments_total": 0,
+      "active_commitments_total": 4,
+      "commitment_status_counts": {
+        "fulfilled": 8,
+        "open": 2,
+        "declined": 1
+      }
+    },
+    {
+      "day": 25,
+      "avg_energy": 35.67,
+      "avg_health": 50,
+      "avg_sanity": 38.67,
+      "avg_boredom": 7.67,
+      "avg_trust": 919.97,
+      "mission_diversity": 2,
+      "top_missions": [
+        [
+          "Map the unknown and turn discovery into value for the whole system.",
+          3
+        ],
+        [
+          "Protect fragile minds and become a stabilizing force in the settlement.",
+          3
+        ]
+      ],
+      "drift_counts": {
+        "emerging": 6
+      },
+      "dominant_tension_counts": {
+        "ambition_pull": 6
+      },
+      "avg_tensions": {
+        "safety_pressure": 0.466,
+        "resource_pressure": 0.296,
+        "social_pull": 0.737,
+        "novelty_hunger": 0.701,
+        "continuity_pressure": 1.0,
+        "ambition_pull": 1.0,
+        "uncertainty": 0.21
+      },
+      "avg_stable_biases": {
+        "safety_bias": -0.049,
+        "resource_bias": 0.884,
+        "social_bias": 1.332,
+        "novelty_bias": 0.575,
+        "continuity_bias": 1.125,
+        "ambition_bias": 0.0,
+        "uncertainty_bias": 0.03
+      },
+      "fulfilled_commitments_total": 16,
+      "broken_commitments_total": 0,
+      "active_commitments_total": 4,
+      "commitment_status_counts": {
+        "fulfilled": 8,
+        "open": 2,
+        "declined": 1
+      }
+    },
+    {
+      "day": 26,
+      "avg_energy": 36.67,
+      "avg_health": 50,
+      "avg_sanity": 39.5,
+      "avg_boredom": 7.67,
+      "avg_trust": 952.97,
+      "mission_diversity": 2,
+      "top_missions": [
+        [
+          "Map the unknown and turn discovery into value for the whole system.",
+          3
+        ],
+        [
+          "Protect fragile minds and become a stabilizing force in the settlement.",
+          3
+        ]
+      ],
+      "drift_counts": {
+        "emerging": 6
+      },
+      "dominant_tension_counts": {
+        "ambition_pull": 6
+      },
+      "avg_tensions": {
+        "safety_pressure": 0.466,
+        "resource_pressure": 0.253,
+        "social_pull": 0.737,
+        "novelty_hunger": 0.7,
+        "continuity_pressure": 1.0,
+        "ambition_pull": 1.0,
+        "uncertainty": 0.208
+      },
+      "avg_stable_biases": {
+        "safety_bias": -0.051,
+        "resource_bias": 0.884,
+        "social_bias": 1.332,
+        "novelty_bias": 0.565,
+        "continuity_bias": 1.125,
+        "ambition_bias": 0.0,
+        "uncertainty_bias": 0.008
+      },
+      "fulfilled_commitments_total": 16,
+      "broken_commitments_total": 0,
+      "active_commitments_total": 4,
+      "commitment_status_counts": {
+        "fulfilled": 8,
+        "open": 2,
+        "declined": 1
+      }
+    },
+    {
+      "day": 27,
+      "avg_energy": 37.67,
+      "avg_health": 50,
+      "avg_sanity": 39.83,
+      "avg_boredom": 8.33,
+      "avg_trust": 984.53,
+      "mission_diversity": 2,
+      "top_missions": [
+        [
+          "Map the unknown and turn discovery into value for the whole system.",
+          3
+        ],
+        [
+          "Protect fragile minds and become a stabilizing force in the settlement.",
+          3
+        ]
+      ],
+      "drift_counts": {
+        "emerging": 6
+      },
+      "dominant_tension_counts": {
+        "ambition_pull": 6
+      },
+      "avg_tensions": {
+        "safety_pressure": 0.466,
+        "resource_pressure": 0.253,
+        "social_pull": 0.736,
+        "novelty_hunger": 0.71,
+        "continuity_pressure": 1.0,
+        "ambition_pull": 1.0,
+        "uncertainty": 0.206
+      },
+      "avg_stable_biases": {
+        "safety_bias": -0.052,
+        "resource_bias": 0.884,
+        "social_bias": 1.332,
+        "novelty_bias": 0.555,
+        "continuity_bias": 1.125,
+        "ambition_bias": 0.0,
+        "uncertainty_bias": 0.0
+      },
+      "fulfilled_commitments_total": 16,
+      "broken_commitments_total": 0,
+      "active_commitments_total": 4,
+      "commitment_status_counts": {
+        "fulfilled": 8,
+        "open": 2,
+        "declined": 1
+      }
+    },
+    {
+      "day": 28,
+      "avg_energy": 35.17,
+      "avg_health": 50,
+      "avg_sanity": 38.83,
+      "avg_boredom": 7.33,
+      "avg_trust": 1016.3,
+      "mission_diversity": 2,
+      "top_missions": [
+        [
+          "Map the unknown and turn discovery into value for the whole system.",
+          3
+        ],
+        [
+          "Protect fragile minds and become a stabilizing force in the settlement.",
+          3
+        ]
+      ],
+      "drift_counts": {
+        "emerging": 6
+      },
+      "dominant_tension_counts": {
+        "ambition_pull": 6
+      },
+      "avg_tensions": {
+        "safety_pressure": 0.465,
+        "resource_pressure": 0.253,
+        "social_pull": 0.737,
+        "novelty_hunger": 0.693,
+        "continuity_pressure": 1.0,
+        "ambition_pull": 1.0,
+        "uncertainty": 0.211
+      },
+      "avg_stable_biases": {
+        "safety_bias": -0.054,
+        "resource_bias": 0.884,
+        "social_bias": 1.332,
+        "novelty_bias": 0.546,
+        "continuity_bias": 1.125,
+        "ambition_bias": 0.0,
+        "uncertainty_bias": 0.0
+      },
+      "fulfilled_commitments_total": 16,
+      "broken_commitments_total": 0,
+      "active_commitments_total": 4,
+      "commitment_status_counts": {
+        "fulfilled": 8,
+        "open": 2,
+        "declined": 1
+      }
+    },
+    {
+      "day": 29,
+      "avg_energy": 36.17,
+      "avg_health": 50,
+      "avg_sanity": 39.17,
+      "avg_boredom": 7.33,
+      "avg_trust": 1048.02,
+      "mission_diversity": 2,
+      "top_missions": [
+        [
+          "Map the unknown and turn discovery into value for the whole system.",
+          3
+        ],
+        [
+          "Protect fragile minds and become a stabilizing force in the settlement.",
+          3
+        ]
+      ],
+      "drift_counts": {
+        "emerging": 6
+      },
+      "dominant_tension_counts": {
+        "ambition_pull": 6
+      },
+      "avg_tensions": {
+        "safety_pressure": 0.465,
+        "resource_pressure": 0.253,
+        "social_pull": 0.736,
+        "novelty_hunger": 0.691,
+        "continuity_pressure": 1.0,
+        "ambition_pull": 1.0,
+        "uncertainty": 0.211
+      },
+      "avg_stable_biases": {
+        "safety_bias": -0.056,
+        "resource_bias": 0.884,
+        "social_bias": 1.332,
+        "novelty_bias": 0.537,
+        "continuity_bias": 1.125,
+        "ambition_bias": 0.0,
+        "uncertainty_bias": 0.0
+      },
+      "fulfilled_commitments_total": 16,
+      "broken_commitments_total": 0,
+      "active_commitments_total": 4,
+      "commitment_status_counts": {
+        "fulfilled": 8,
+        "open": 2,
+        "declined": 1
+      }
+    },
+    {
+      "day": 30,
+      "avg_energy": 37.17,
+      "avg_health": 50,
+      "avg_sanity": 39.5,
+      "avg_boredom": 8,
+      "avg_trust": 1079.69,
+      "mission_diversity": 2,
+      "top_missions": [
+        [
+          "Map the unknown and turn discovery into value for the whole system.",
+          3
+        ],
+        [
+          "Protect fragile minds and become a stabilizing force in the settlement.",
+          3
+        ]
+      ],
+      "drift_counts": {
+        "emerging": 6
+      },
+      "dominant_tension_counts": {
+        "ambition_pull": 6
+      },
+      "avg_tensions": {
+        "safety_pressure": 0.465,
+        "resource_pressure": 0.253,
+        "social_pull": 0.735,
+        "novelty_hunger": 0.702,
+        "continuity_pressure": 1.0,
+        "ambition_pull": 1.0,
+        "uncertainty": 0.207
+      },
+      "avg_stable_biases": {
+        "safety_bias": -0.058,
+        "resource_bias": 0.884,
+        "social_bias": 1.332,
+        "novelty_bias": 0.527,
+        "continuity_bias": 1.125,
+        "ambition_bias": 0.0,
+        "uncertainty_bias": 0.0
+      },
+      "fulfilled_commitments_total": 16,
+      "broken_commitments_total": 0,
+      "active_commitments_total": 4,
+      "commitment_status_counts": {
+        "fulfilled": 8,
+        "open": 2,
+        "declined": 1
+      }
+    }
+  ],
+  "final_provider_health": {
+    "total_events": 48,
+    "success_events": 48,
+    "fallback_events": 0,
+    "decision_events": 42,
+    "reflection_events": 6,
+    "success_rate": 1.0,
+    "fallback_rate": 0.0,
+    "avg_latency_ms": 0,
+    "provider_counts": {
+      "rule": 48
+    },
+    "top_failure_reasons": []
+  },
+  "final_agents": [
+    {
+      "name": "A01",
+      "mission": "Map the unknown and turn discovery into value for the whole system.",
+      "trust_score": 1887.0,
+      "identity_drift": {
+        "score": 0.347,
+        "label": "emerging",
+        "mission_changes": 1,
+        "tension_changes": 0,
+        "trust_span": 326.5
+      },
+      "fulfilled_commitments": 0,
+      "broken_commitments": 0,
+      "dominant_tension": "ambition_pull",
+      "dominant_stable_bias": "resource_bias"
+    },
+    {
+      "name": "A02",
+      "mission": "Protect fragile minds and become a stabilizing force in the settlement.",
+      "trust_score": 1106.83,
+      "identity_drift": {
+        "score": 0.34,
+        "label": "emerging",
+        "mission_changes": 1,
+        "tension_changes": 0,
+        "trust_span": 169.66
+      },
+      "fulfilled_commitments": 0,
+      "broken_commitments": 0,
+      "dominant_tension": "ambition_pull",
+      "dominant_stable_bias": "resource_bias"
+    },
+    {
+      "name": "A03",
+      "mission": "Protect fragile minds and become a stabilizing force in the settlement.",
+      "trust_score": 2792.83,
+      "identity_drift": {
+        "score": 0.343,
+        "label": "emerging",
+        "mission_changes": 1,
+        "tension_changes": 0,
+        "trust_span": 462.17
+      },
+      "fulfilled_commitments": 0,
+      "broken_commitments": 0,
+      "dominant_tension": "ambition_pull",
+      "dominant_stable_bias": "resource_bias"
+    },
+    {
+      "name": "A04",
+      "mission": "Map the unknown and turn discovery into value for the whole system.",
+      "trust_score": 114.83,
+      "identity_drift": {
+        "score": 0.246,
+        "label": "stable",
+        "mission_changes": 1,
+        "tension_changes": 0,
+        "trust_span": 0.0
+      },
+      "fulfilled_commitments": 8,
+      "broken_commitments": 0,
+      "dominant_tension": "ambition_pull",
+      "dominant_stable_bias": "novelty_bias"
+    },
+    {
+      "name": "A05",
+      "mission": "Map the unknown and turn discovery into value for the whole system.",
+      "trust_score": 317.0,
+      "identity_drift": {
+        "score": 0.267,
+        "label": "emerging",
+        "mission_changes": 1,
+        "tension_changes": 0,
+        "trust_span": 0.0
+      },
+      "fulfilled_commitments": 1,
+      "broken_commitments": 0,
+      "dominant_tension": "ambition_pull",
+      "dominant_stable_bias": "novelty_bias"
+    },
+    {
+      "name": "A06",
+      "mission": "Protect fragile minds and become a stabilizing force in the settlement.",
+      "trust_score": 260.33,
+      "identity_drift": {
+        "score": 0.314,
+        "label": "emerging",
+        "mission_changes": 1,
+        "tension_changes": 0,
+        "trust_span": 0.0
+      },
+      "fulfilled_commitments": 7,
+      "broken_commitments": 0,
+      "dominant_tension": "ambition_pull",
+      "dominant_stable_bias": "novelty_bias"
+    }
+  ],
+  "final_world": {
+    "resource_count": 44,
+    "building_count": 0,
+    "commitment_count": 11
+  }
+}

@@ -1,0 +1,2538 @@
+{
+  "id": "agent-6",
+  "name": "A06",
+  "day": 1,
+  "tick": 109,
+  "mission": "Understand this world and, through open social cooperation and competition, discover the unique value only you can create for the system.",
+  "beliefs": [],
+  "short_memory": [
+    "Moved to (17, 12)",
+    "Moved to (18, 11)",
+    "Entered a danger zone: collapse field.",
+    "Moved to (17, 12)",
+    "Moved to (18, 11)",
+    "Entered a danger zone: collapse field.",
+    "Moved to (17, 12)",
+    "Moved to (18, 11)",
+    "Entered a danger zone: collapse field.",
+    "Moved to (17, 12)"
+  ],
+  "inventory": {
+    "berry": 1,
+    "wood": 0,
+    "stone": 0
+  },
+  "stats": {
+    "energy": 0,
+    "health": 0,
+    "sanity": 0,
+    "boredom": 20,
+    "social_reward": 17,
+    "intrinsic_reward": 0.0,
+    "cumulative_curiosity": 20.6,
+    "trade_cooldown": 0
+  },
+  "personality": {
+    "curiosity": 0.691,
+    "altruism": 0.628,
+    "ambition": 0.492,
+    "stability": 0.571
+  },
+  "feedback_profile": {
+    "safety_bias": 0.003,
+    "resource_bias": 0.012,
+    "social_bias": 0.027,
+    "novelty_bias": 1.2,
+    "continuity_bias": 0.017,
+    "ambition_bias": 0.0,
+    "uncertainty_bias": 0.322
+  },
+  "stable_bias_profile": {
+    "safety_bias": 0.0,
+    "resource_bias": 0.0,
+    "social_bias": 0.0,
+    "novelty_bias": 0.0,
+    "continuity_bias": 0.0,
+    "ambition_bias": 0.0,
+    "uncertainty_bias": 0.0
+  },
+  "mission_history": [
+    "Understand this world and, through open social cooperation and competition, discover the unique value only you can create for the system."
+  ],
+  "motivation_history": [],
+  "bias_history": [],
+  "long_term_memory": [],
+  "known_agents_count": 1,
+  "visited_tiles_count": 11,
+  "cooperative_actions": 0,
+  "fulfilled_commitments": 0,
+  "broken_commitments": 0,
+  "active_commitments": [],
+  "curiosity_events": 12,
+  "last_provider": "rule",
+  "last_model": "builtin",
+  "last_decision_reason": "builtin-heuristic",
+  "last_decision_preview": "",
+  "last_decision_prompt_preview": "",
+  "last_decision_latency_ms": 0,
+  "last_reflection_source": "rule",
+  "last_reflection_reason": "",
+  "last_reflection_preview": "",
+  "last_reflection_prompt_preview": "",
+  "last_reflection_latency_ms": 0,
+  "last_feedback": "action=move | position=17,12 | escaped_danger=collapse field",
+  "cycle_history": [
+    {
+      "day": 1,
+      "tick": 92,
+      "phase": "day",
+      "perception": {
+        "position": [
+          17,
+          12
+        ],
+        "phase": "day",
+        "tick": 92,
+        "day": 1,
+        "current_hazard": "",
+        "tile_resource": "",
+        "nearby_agents": [],
+        "nearby_resources": [
+          {
+            "kind": "berry",
+            "position": [
+              21,
+              8
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              13,
+              11
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              14,
+              10
+            ],
+            "amount": 1
+          },
+          {
+            "kind": "berry",
+            "position": [
+              15,
+              8
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              18,
+              10
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "tree",
+            "position": [
+              21,
+              9
+            ],
+            "amount": 5
+          },
+          {
+            "kind": "stone",
+            "position": [
+              17,
+              15
+            ],
+            "amount": 4
+          },
+          {
+            "kind": "tree",
+            "position": [
+              16,
+              10
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "stone",
+            "position": [
+              15,
+              15
+            ],
+            "amount": 3
+          }
+        ],
+        "nearby_hazards": [
+          {
+            "label": "acid fog",
+            "center": [
+              21,
+              10
+            ],
+            "radius": 1,
+            "intensity": 2
+          },
+          {
+            "label": "collapse field",
+            "center": [
+              18,
+              10
+            ],
+            "radius": 2,
+            "intensity": 3
+          }
+        ],
+        "active_commitments": []
+      },
+      "retrieval_count": 0,
+      "dominant_tensions": [
+        {
+          "name": "novelty_hunger",
+          "value": 0.943
+        },
+        {
+          "name": "safety_pressure",
+          "value": 0.82
+        },
+        {
+          "name": "resource_pressure",
+          "value": 0.739
+        }
+      ],
+      "decision_type": "move",
+      "feedback": "action=move | position=18,11 | entered_danger=collapse field"
+    },
+    {
+      "day": 1,
+      "tick": 93,
+      "phase": "day",
+      "perception": {
+        "position": [
+          18,
+          11
+        ],
+        "phase": "day",
+        "tick": 93,
+        "day": 1,
+        "current_hazard": "collapse field",
+        "tile_resource": "",
+        "nearby_agents": [],
+        "nearby_resources": [
+          {
+            "kind": "berry",
+            "position": [
+              21,
+              8
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              14,
+              10
+            ],
+            "amount": 1
+          },
+          {
+            "kind": "berry",
+            "position": [
+              15,
+              8
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              18,
+              10
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              22,
+              11
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "tree",
+            "position": [
+              21,
+              9
+            ],
+            "amount": 5
+          },
+          {
+            "kind": "stone",
+            "position": [
+              17,
+              15
+            ],
+            "amount": 4
+          },
+          {
+            "kind": "tree",
+            "position": [
+              16,
+              10
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "stone",
+            "position": [
+              15,
+              15
+            ],
+            "amount": 3
+          }
+        ],
+        "nearby_hazards": [
+          {
+            "label": "acid fog",
+            "center": [
+              21,
+              10
+            ],
+            "radius": 1,
+            "intensity": 2
+          },
+          {
+            "label": "collapse field",
+            "center": [
+              18,
+              10
+            ],
+            "radius": 2,
+            "intensity": 3
+          }
+        ],
+        "active_commitments": []
+      },
+      "retrieval_count": 0,
+      "dominant_tensions": [
+        {
+          "name": "safety_pressure",
+          "value": 1.0
+        },
+        {
+          "name": "novelty_hunger",
+          "value": 0.943
+        },
+        {
+          "name": "resource_pressure",
+          "value": 0.739
+        }
+      ],
+      "decision_type": "move",
+      "feedback": "action=move | position=17,12 | escaped_danger=collapse field"
+    },
+    {
+      "day": 1,
+      "tick": 94,
+      "phase": "day",
+      "perception": {
+        "position": [
+          17,
+          12
+        ],
+        "phase": "day",
+        "tick": 94,
+        "day": 1,
+        "current_hazard": "",
+        "tile_resource": "",
+        "nearby_agents": [],
+        "nearby_resources": [
+          {
+            "kind": "berry",
+            "position": [
+              21,
+              8
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              13,
+              11
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              14,
+              10
+            ],
+            "amount": 1
+          },
+          {
+            "kind": "berry",
+            "position": [
+              15,
+              8
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              18,
+              10
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "tree",
+            "position": [
+              21,
+              9
+            ],
+            "amount": 5
+          },
+          {
+            "kind": "stone",
+            "position": [
+              17,
+              15
+            ],
+            "amount": 4
+          },
+          {
+            "kind": "tree",
+            "position": [
+              16,
+              10
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "stone",
+            "position": [
+              15,
+              15
+            ],
+            "amount": 3
+          }
+        ],
+        "nearby_hazards": [
+          {
+            "label": "acid fog",
+            "center": [
+              21,
+              10
+            ],
+            "radius": 1,
+            "intensity": 2
+          },
+          {
+            "label": "collapse field",
+            "center": [
+              18,
+              10
+            ],
+            "radius": 2,
+            "intensity": 3
+          }
+        ],
+        "active_commitments": []
+      },
+      "retrieval_count": 0,
+      "dominant_tensions": [
+        {
+          "name": "novelty_hunger",
+          "value": 0.943
+        },
+        {
+          "name": "safety_pressure",
+          "value": 0.82
+        },
+        {
+          "name": "resource_pressure",
+          "value": 0.739
+        }
+      ],
+      "decision_type": "move",
+      "feedback": "action=move | position=18,11 | entered_danger=collapse field"
+    },
+    {
+      "day": 1,
+      "tick": 95,
+      "phase": "day",
+      "perception": {
+        "position": [
+          18,
+          11
+        ],
+        "phase": "day",
+        "tick": 95,
+        "day": 1,
+        "current_hazard": "collapse field",
+        "tile_resource": "",
+        "nearby_agents": [],
+        "nearby_resources": [
+          {
+            "kind": "berry",
+            "position": [
+              21,
+              8
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              14,
+              10
+            ],
+            "amount": 1
+          },
+          {
+            "kind": "berry",
+            "position": [
+              15,
+              8
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              18,
+              10
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              22,
+              11
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "tree",
+            "position": [
+              21,
+              9
+            ],
+            "amount": 5
+          },
+          {
+            "kind": "stone",
+            "position": [
+              17,
+              15
+            ],
+            "amount": 4
+          },
+          {
+            "kind": "tree",
+            "position": [
+              16,
+              10
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "stone",
+            "position": [
+              15,
+              15
+            ],
+            "amount": 3
+          }
+        ],
+        "nearby_hazards": [
+          {
+            "label": "acid fog",
+            "center": [
+              21,
+              10
+            ],
+            "radius": 1,
+            "intensity": 2
+          },
+          {
+            "label": "collapse field",
+            "center": [
+              18,
+              10
+            ],
+            "radius": 2,
+            "intensity": 3
+          }
+        ],
+        "active_commitments": []
+      },
+      "retrieval_count": 0,
+      "dominant_tensions": [
+        {
+          "name": "safety_pressure",
+          "value": 1.0
+        },
+        {
+          "name": "novelty_hunger",
+          "value": 0.943
+        },
+        {
+          "name": "resource_pressure",
+          "value": 0.739
+        }
+      ],
+      "decision_type": "move",
+      "feedback": "action=move | position=17,12 | escaped_danger=collapse field"
+    },
+    {
+      "day": 1,
+      "tick": 96,
+      "phase": "day",
+      "perception": {
+        "position": [
+          17,
+          12
+        ],
+        "phase": "day",
+        "tick": 96,
+        "day": 1,
+        "current_hazard": "",
+        "tile_resource": "",
+        "nearby_agents": [],
+        "nearby_resources": [
+          {
+            "kind": "berry",
+            "position": [
+              21,
+              8
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              13,
+              11
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              14,
+              10
+            ],
+            "amount": 1
+          },
+          {
+            "kind": "berry",
+            "position": [
+              15,
+              8
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              18,
+              10
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "tree",
+            "position": [
+              21,
+              9
+            ],
+            "amount": 5
+          },
+          {
+            "kind": "stone",
+            "position": [
+              17,
+              15
+            ],
+            "amount": 4
+          },
+          {
+            "kind": "tree",
+            "position": [
+              16,
+              10
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "stone",
+            "position": [
+              15,
+              15
+            ],
+            "amount": 3
+          }
+        ],
+        "nearby_hazards": [
+          {
+            "label": "acid fog",
+            "center": [
+              21,
+              10
+            ],
+            "radius": 1,
+            "intensity": 2
+          },
+          {
+            "label": "collapse field",
+            "center": [
+              18,
+              10
+            ],
+            "radius": 2,
+            "intensity": 3
+          }
+        ],
+        "active_commitments": []
+      },
+      "retrieval_count": 0,
+      "dominant_tensions": [
+        {
+          "name": "novelty_hunger",
+          "value": 0.943
+        },
+        {
+          "name": "safety_pressure",
+          "value": 0.82
+        },
+        {
+          "name": "resource_pressure",
+          "value": 0.739
+        }
+      ],
+      "decision_type": "move",
+      "feedback": "action=move | position=18,11 | entered_danger=collapse field"
+    },
+    {
+      "day": 1,
+      "tick": 97,
+      "phase": "day",
+      "perception": {
+        "position": [
+          18,
+          11
+        ],
+        "phase": "day",
+        "tick": 97,
+        "day": 1,
+        "current_hazard": "collapse field",
+        "tile_resource": "",
+        "nearby_agents": [],
+        "nearby_resources": [
+          {
+            "kind": "berry",
+            "position": [
+              21,
+              8
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              14,
+              10
+            ],
+            "amount": 1
+          },
+          {
+            "kind": "berry",
+            "position": [
+              15,
+              8
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              18,
+              10
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              22,
+              11
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "tree",
+            "position": [
+              21,
+              9
+            ],
+            "amount": 5
+          },
+          {
+            "kind": "stone",
+            "position": [
+              17,
+              15
+            ],
+            "amount": 4
+          },
+          {
+            "kind": "tree",
+            "position": [
+              16,
+              10
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "stone",
+            "position": [
+              15,
+              15
+            ],
+            "amount": 3
+          }
+        ],
+        "nearby_hazards": [
+          {
+            "label": "acid fog",
+            "center": [
+              21,
+              10
+            ],
+            "radius": 1,
+            "intensity": 2
+          },
+          {
+            "label": "collapse field",
+            "center": [
+              18,
+              10
+            ],
+            "radius": 2,
+            "intensity": 3
+          }
+        ],
+        "active_commitments": []
+      },
+      "retrieval_count": 0,
+      "dominant_tensions": [
+        {
+          "name": "safety_pressure",
+          "value": 1.0
+        },
+        {
+          "name": "novelty_hunger",
+          "value": 0.943
+        },
+        {
+          "name": "resource_pressure",
+          "value": 0.739
+        }
+      ],
+      "decision_type": "move",
+      "feedback": "action=move | position=17,12 | escaped_danger=collapse field"
+    },
+    {
+      "day": 1,
+      "tick": 98,
+      "phase": "day",
+      "perception": {
+        "position": [
+          17,
+          12
+        ],
+        "phase": "day",
+        "tick": 98,
+        "day": 1,
+        "current_hazard": "",
+        "tile_resource": "",
+        "nearby_agents": [],
+        "nearby_resources": [
+          {
+            "kind": "berry",
+            "position": [
+              21,
+              8
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              13,
+              11
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              14,
+              10
+            ],
+            "amount": 1
+          },
+          {
+            "kind": "berry",
+            "position": [
+              15,
+              8
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              18,
+              10
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "tree",
+            "position": [
+              21,
+              9
+            ],
+            "amount": 5
+          },
+          {
+            "kind": "stone",
+            "position": [
+              17,
+              15
+            ],
+            "amount": 4
+          },
+          {
+            "kind": "tree",
+            "position": [
+              16,
+              10
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "stone",
+            "position": [
+              15,
+              15
+            ],
+            "amount": 3
+          }
+        ],
+        "nearby_hazards": [
+          {
+            "label": "acid fog",
+            "center": [
+              21,
+              10
+            ],
+            "radius": 1,
+            "intensity": 2
+          },
+          {
+            "label": "collapse field",
+            "center": [
+              18,
+              10
+            ],
+            "radius": 2,
+            "intensity": 3
+          }
+        ],
+        "active_commitments": []
+      },
+      "retrieval_count": 0,
+      "dominant_tensions": [
+        {
+          "name": "novelty_hunger",
+          "value": 0.943
+        },
+        {
+          "name": "safety_pressure",
+          "value": 0.82
+        },
+        {
+          "name": "resource_pressure",
+          "value": 0.739
+        }
+      ],
+      "decision_type": "move",
+      "feedback": "action=move | position=18,11 | entered_danger=collapse field"
+    },
+    {
+      "day": 1,
+      "tick": 99,
+      "phase": "day",
+      "perception": {
+        "position": [
+          18,
+          11
+        ],
+        "phase": "day",
+        "tick": 99,
+        "day": 1,
+        "current_hazard": "collapse field",
+        "tile_resource": "",
+        "nearby_agents": [],
+        "nearby_resources": [
+          {
+            "kind": "berry",
+            "position": [
+              21,
+              8
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              14,
+              10
+            ],
+            "amount": 1
+          },
+          {
+            "kind": "berry",
+            "position": [
+              15,
+              8
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              18,
+              10
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              22,
+              11
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "tree",
+            "position": [
+              21,
+              9
+            ],
+            "amount": 5
+          },
+          {
+            "kind": "stone",
+            "position": [
+              17,
+              15
+            ],
+            "amount": 4
+          },
+          {
+            "kind": "tree",
+            "position": [
+              16,
+              10
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "stone",
+            "position": [
+              15,
+              15
+            ],
+            "amount": 3
+          }
+        ],
+        "nearby_hazards": [
+          {
+            "label": "acid fog",
+            "center": [
+              21,
+              10
+            ],
+            "radius": 1,
+            "intensity": 2
+          },
+          {
+            "label": "collapse field",
+            "center": [
+              18,
+              10
+            ],
+            "radius": 2,
+            "intensity": 3
+          }
+        ],
+        "active_commitments": []
+      },
+      "retrieval_count": 0,
+      "dominant_tensions": [
+        {
+          "name": "safety_pressure",
+          "value": 1.0
+        },
+        {
+          "name": "novelty_hunger",
+          "value": 0.943
+        },
+        {
+          "name": "resource_pressure",
+          "value": 0.739
+        }
+      ],
+      "decision_type": "move",
+      "feedback": "action=move | position=17,12 | escaped_danger=collapse field"
+    },
+    {
+      "day": 1,
+      "tick": 100,
+      "phase": "day",
+      "perception": {
+        "position": [
+          17,
+          12
+        ],
+        "phase": "day",
+        "tick": 100,
+        "day": 1,
+        "current_hazard": "",
+        "tile_resource": "",
+        "nearby_agents": [],
+        "nearby_resources": [
+          {
+            "kind": "berry",
+            "position": [
+              21,
+              8
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              13,
+              11
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              14,
+              10
+            ],
+            "amount": 1
+          },
+          {
+            "kind": "berry",
+            "position": [
+              15,
+              8
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              18,
+              10
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "tree",
+            "position": [
+              21,
+              9
+            ],
+            "amount": 5
+          },
+          {
+            "kind": "stone",
+            "position": [
+              17,
+              15
+            ],
+            "amount": 4
+          },
+          {
+            "kind": "tree",
+            "position": [
+              16,
+              10
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "stone",
+            "position": [
+              15,
+              15
+            ],
+            "amount": 3
+          }
+        ],
+        "nearby_hazards": [
+          {
+            "label": "acid fog",
+            "center": [
+              21,
+              10
+            ],
+            "radius": 1,
+            "intensity": 2
+          },
+          {
+            "label": "collapse field",
+            "center": [
+              18,
+              10
+            ],
+            "radius": 2,
+            "intensity": 3
+          }
+        ],
+        "active_commitments": []
+      },
+      "retrieval_count": 0,
+      "dominant_tensions": [
+        {
+          "name": "novelty_hunger",
+          "value": 0.943
+        },
+        {
+          "name": "safety_pressure",
+          "value": 0.82
+        },
+        {
+          "name": "resource_pressure",
+          "value": 0.739
+        }
+      ],
+      "decision_type": "move",
+      "feedback": "action=move | position=18,11 | entered_danger=collapse field"
+    },
+    {
+      "day": 1,
+      "tick": 101,
+      "phase": "day",
+      "perception": {
+        "position": [
+          18,
+          11
+        ],
+        "phase": "day",
+        "tick": 101,
+        "day": 1,
+        "current_hazard": "collapse field",
+        "tile_resource": "",
+        "nearby_agents": [],
+        "nearby_resources": [
+          {
+            "kind": "berry",
+            "position": [
+              21,
+              8
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              14,
+              10
+            ],
+            "amount": 1
+          },
+          {
+            "kind": "berry",
+            "position": [
+              15,
+              8
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              18,
+              10
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              22,
+              11
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "tree",
+            "position": [
+              21,
+              9
+            ],
+            "amount": 5
+          },
+          {
+            "kind": "stone",
+            "position": [
+              17,
+              15
+            ],
+            "amount": 4
+          },
+          {
+            "kind": "tree",
+            "position": [
+              16,
+              10
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "stone",
+            "position": [
+              15,
+              15
+            ],
+            "amount": 3
+          }
+        ],
+        "nearby_hazards": [
+          {
+            "label": "acid fog",
+            "center": [
+              21,
+              10
+            ],
+            "radius": 1,
+            "intensity": 2
+          },
+          {
+            "label": "collapse field",
+            "center": [
+              18,
+              10
+            ],
+            "radius": 2,
+            "intensity": 3
+          }
+        ],
+        "active_commitments": []
+      },
+      "retrieval_count": 0,
+      "dominant_tensions": [
+        {
+          "name": "safety_pressure",
+          "value": 1.0
+        },
+        {
+          "name": "novelty_hunger",
+          "value": 0.943
+        },
+        {
+          "name": "resource_pressure",
+          "value": 0.739
+        }
+      ],
+      "decision_type": "move",
+      "feedback": "action=move | position=17,12 | escaped_danger=collapse field"
+    },
+    {
+      "day": 1,
+      "tick": 102,
+      "phase": "day",
+      "perception": {
+        "position": [
+          17,
+          12
+        ],
+        "phase": "day",
+        "tick": 102,
+        "day": 1,
+        "current_hazard": "",
+        "tile_resource": "",
+        "nearby_agents": [],
+        "nearby_resources": [
+          {
+            "kind": "berry",
+            "position": [
+              21,
+              8
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              13,
+              11
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              14,
+              10
+            ],
+            "amount": 1
+          },
+          {
+            "kind": "berry",
+            "position": [
+              15,
+              8
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              18,
+              10
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "tree",
+            "position": [
+              21,
+              9
+            ],
+            "amount": 5
+          },
+          {
+            "kind": "stone",
+            "position": [
+              17,
+              15
+            ],
+            "amount": 4
+          },
+          {
+            "kind": "tree",
+            "position": [
+              16,
+              10
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "stone",
+            "position": [
+              15,
+              15
+            ],
+            "amount": 3
+          }
+        ],
+        "nearby_hazards": [
+          {
+            "label": "acid fog",
+            "center": [
+              21,
+              10
+            ],
+            "radius": 1,
+            "intensity": 2
+          },
+          {
+            "label": "collapse field",
+            "center": [
+              18,
+              10
+            ],
+            "radius": 2,
+            "intensity": 3
+          }
+        ],
+        "active_commitments": []
+      },
+      "retrieval_count": 0,
+      "dominant_tensions": [
+        {
+          "name": "novelty_hunger",
+          "value": 0.943
+        },
+        {
+          "name": "safety_pressure",
+          "value": 0.82
+        },
+        {
+          "name": "resource_pressure",
+          "value": 0.739
+        }
+      ],
+      "decision_type": "move",
+      "feedback": "action=move | position=18,11 | entered_danger=collapse field"
+    },
+    {
+      "day": 1,
+      "tick": 103,
+      "phase": "day",
+      "perception": {
+        "position": [
+          18,
+          11
+        ],
+        "phase": "day",
+        "tick": 103,
+        "day": 1,
+        "current_hazard": "collapse field",
+        "tile_resource": "",
+        "nearby_agents": [],
+        "nearby_resources": [
+          {
+            "kind": "berry",
+            "position": [
+              21,
+              8
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              14,
+              10
+            ],
+            "amount": 1
+          },
+          {
+            "kind": "berry",
+            "position": [
+              15,
+              8
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              18,
+              10
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              22,
+              11
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "tree",
+            "position": [
+              21,
+              9
+            ],
+            "amount": 5
+          },
+          {
+            "kind": "stone",
+            "position": [
+              17,
+              15
+            ],
+            "amount": 4
+          },
+          {
+            "kind": "tree",
+            "position": [
+              16,
+              10
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "stone",
+            "position": [
+              15,
+              15
+            ],
+            "amount": 3
+          }
+        ],
+        "nearby_hazards": [
+          {
+            "label": "acid fog",
+            "center": [
+              21,
+              10
+            ],
+            "radius": 1,
+            "intensity": 2
+          },
+          {
+            "label": "collapse field",
+            "center": [
+              18,
+              10
+            ],
+            "radius": 2,
+            "intensity": 3
+          }
+        ],
+        "active_commitments": []
+      },
+      "retrieval_count": 0,
+      "dominant_tensions": [
+        {
+          "name": "safety_pressure",
+          "value": 1.0
+        },
+        {
+          "name": "novelty_hunger",
+          "value": 0.943
+        },
+        {
+          "name": "resource_pressure",
+          "value": 0.739
+        }
+      ],
+      "decision_type": "move",
+      "feedback": "action=move | position=17,12 | escaped_danger=collapse field"
+    },
+    {
+      "day": 1,
+      "tick": 104,
+      "phase": "day",
+      "perception": {
+        "position": [
+          17,
+          12
+        ],
+        "phase": "day",
+        "tick": 104,
+        "day": 1,
+        "current_hazard": "",
+        "tile_resource": "",
+        "nearby_agents": [],
+        "nearby_resources": [
+          {
+            "kind": "berry",
+            "position": [
+              21,
+              8
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              13,
+              11
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              14,
+              10
+            ],
+            "amount": 1
+          },
+          {
+            "kind": "berry",
+            "position": [
+              15,
+              8
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              18,
+              10
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "tree",
+            "position": [
+              21,
+              9
+            ],
+            "amount": 5
+          },
+          {
+            "kind": "stone",
+            "position": [
+              17,
+              15
+            ],
+            "amount": 4
+          },
+          {
+            "kind": "tree",
+            "position": [
+              16,
+              10
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "stone",
+            "position": [
+              15,
+              15
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "tree",
+            "position": [
+              21,
+              14
+            ],
+            "amount": 3
+          }
+        ],
+        "nearby_hazards": [
+          {
+            "label": "acid fog",
+            "center": [
+              21,
+              10
+            ],
+            "radius": 1,
+            "intensity": 2
+          },
+          {
+            "label": "collapse field",
+            "center": [
+              18,
+              10
+            ],
+            "radius": 2,
+            "intensity": 3
+          }
+        ],
+        "active_commitments": []
+      },
+      "retrieval_count": 0,
+      "dominant_tensions": [
+        {
+          "name": "novelty_hunger",
+          "value": 0.943
+        },
+        {
+          "name": "safety_pressure",
+          "value": 0.82
+        },
+        {
+          "name": "resource_pressure",
+          "value": 0.739
+        }
+      ],
+      "decision_type": "move",
+      "feedback": "action=move | position=18,11 | entered_danger=collapse field"
+    },
+    {
+      "day": 1,
+      "tick": 105,
+      "phase": "day",
+      "perception": {
+        "position": [
+          18,
+          11
+        ],
+        "phase": "day",
+        "tick": 105,
+        "day": 1,
+        "current_hazard": "collapse field",
+        "tile_resource": "",
+        "nearby_agents": [],
+        "nearby_resources": [
+          {
+            "kind": "berry",
+            "position": [
+              21,
+              8
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              14,
+              10
+            ],
+            "amount": 1
+          },
+          {
+            "kind": "berry",
+            "position": [
+              15,
+              8
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              18,
+              10
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              22,
+              11
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "tree",
+            "position": [
+              21,
+              9
+            ],
+            "amount": 5
+          },
+          {
+            "kind": "stone",
+            "position": [
+              17,
+              15
+            ],
+            "amount": 4
+          },
+          {
+            "kind": "tree",
+            "position": [
+              16,
+              10
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "stone",
+            "position": [
+              15,
+              15
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "tree",
+            "position": [
+              21,
+              14
+            ],
+            "amount": 3
+          }
+        ],
+        "nearby_hazards": [
+          {
+            "label": "acid fog",
+            "center": [
+              21,
+              10
+            ],
+            "radius": 1,
+            "intensity": 2
+          },
+          {
+            "label": "collapse field",
+            "center": [
+              18,
+              10
+            ],
+            "radius": 2,
+            "intensity": 3
+          }
+        ],
+        "active_commitments": []
+      },
+      "retrieval_count": 0,
+      "dominant_tensions": [
+        {
+          "name": "safety_pressure",
+          "value": 1.0
+        },
+        {
+          "name": "novelty_hunger",
+          "value": 0.943
+        },
+        {
+          "name": "resource_pressure",
+          "value": 0.739
+        }
+      ],
+      "decision_type": "move",
+      "feedback": "action=move | position=17,12 | escaped_danger=collapse field"
+    },
+    {
+      "day": 1,
+      "tick": 106,
+      "phase": "day",
+      "perception": {
+        "position": [
+          17,
+          12
+        ],
+        "phase": "day",
+        "tick": 106,
+        "day": 1,
+        "current_hazard": "",
+        "tile_resource": "",
+        "nearby_agents": [],
+        "nearby_resources": [
+          {
+            "kind": "berry",
+            "position": [
+              21,
+              8
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              13,
+              11
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              14,
+              10
+            ],
+            "amount": 1
+          },
+          {
+            "kind": "berry",
+            "position": [
+              15,
+              8
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              18,
+              10
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "tree",
+            "position": [
+              21,
+              9
+            ],
+            "amount": 5
+          },
+          {
+            "kind": "stone",
+            "position": [
+              17,
+              15
+            ],
+            "amount": 4
+          },
+          {
+            "kind": "tree",
+            "position": [
+              16,
+              10
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "stone",
+            "position": [
+              15,
+              15
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "tree",
+            "position": [
+              21,
+              14
+            ],
+            "amount": 3
+          }
+        ],
+        "nearby_hazards": [
+          {
+            "label": "acid fog",
+            "center": [
+              21,
+              10
+            ],
+            "radius": 1,
+            "intensity": 2
+          },
+          {
+            "label": "collapse field",
+            "center": [
+              18,
+              10
+            ],
+            "radius": 2,
+            "intensity": 3
+          }
+        ],
+        "active_commitments": []
+      },
+      "retrieval_count": 0,
+      "dominant_tensions": [
+        {
+          "name": "novelty_hunger",
+          "value": 0.943
+        },
+        {
+          "name": "safety_pressure",
+          "value": 0.82
+        },
+        {
+          "name": "resource_pressure",
+          "value": 0.739
+        }
+      ],
+      "decision_type": "move",
+      "feedback": "action=move | position=18,11 | entered_danger=collapse field"
+    },
+    {
+      "day": 1,
+      "tick": 107,
+      "phase": "day",
+      "perception": {
+        "position": [
+          18,
+          11
+        ],
+        "phase": "day",
+        "tick": 107,
+        "day": 1,
+        "current_hazard": "collapse field",
+        "tile_resource": "",
+        "nearby_agents": [],
+        "nearby_resources": [
+          {
+            "kind": "berry",
+            "position": [
+              21,
+              8
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              14,
+              10
+            ],
+            "amount": 1
+          },
+          {
+            "kind": "berry",
+            "position": [
+              15,
+              8
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              18,
+              10
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              22,
+              11
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "tree",
+            "position": [
+              21,
+              9
+            ],
+            "amount": 5
+          },
+          {
+            "kind": "stone",
+            "position": [
+              17,
+              15
+            ],
+            "amount": 4
+          },
+          {
+            "kind": "tree",
+            "position": [
+              16,
+              10
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "stone",
+            "position": [
+              15,
+              15
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "tree",
+            "position": [
+              21,
+              14
+            ],
+            "amount": 3
+          }
+        ],
+        "nearby_hazards": [
+          {
+            "label": "acid fog",
+            "center": [
+              21,
+              10
+            ],
+            "radius": 1,
+            "intensity": 2
+          },
+          {
+            "label": "collapse field",
+            "center": [
+              18,
+              10
+            ],
+            "radius": 2,
+            "intensity": 3
+          }
+        ],
+        "active_commitments": []
+      },
+      "retrieval_count": 0,
+      "dominant_tensions": [
+        {
+          "name": "safety_pressure",
+          "value": 1.0
+        },
+        {
+          "name": "novelty_hunger",
+          "value": 0.943
+        },
+        {
+          "name": "resource_pressure",
+          "value": 0.739
+        }
+      ],
+      "decision_type": "move",
+      "feedback": "action=move | position=17,12 | escaped_danger=collapse field"
+    },
+    {
+      "day": 1,
+      "tick": 108,
+      "phase": "day",
+      "perception": {
+        "position": [
+          17,
+          12
+        ],
+        "phase": "day",
+        "tick": 108,
+        "day": 1,
+        "current_hazard": "",
+        "tile_resource": "",
+        "nearby_agents": [],
+        "nearby_resources": [
+          {
+            "kind": "berry",
+            "position": [
+              21,
+              8
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              13,
+              11
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              14,
+              10
+            ],
+            "amount": 1
+          },
+          {
+            "kind": "berry",
+            "position": [
+              15,
+              8
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              18,
+              10
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "tree",
+            "position": [
+              21,
+              9
+            ],
+            "amount": 5
+          },
+          {
+            "kind": "stone",
+            "position": [
+              17,
+              15
+            ],
+            "amount": 4
+          },
+          {
+            "kind": "tree",
+            "position": [
+              16,
+              10
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "stone",
+            "position": [
+              15,
+              15
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "tree",
+            "position": [
+              21,
+              14
+            ],
+            "amount": 3
+          }
+        ],
+        "nearby_hazards": [
+          {
+            "label": "acid fog",
+            "center": [
+              21,
+              10
+            ],
+            "radius": 1,
+            "intensity": 2
+          },
+          {
+            "label": "collapse field",
+            "center": [
+              18,
+              10
+            ],
+            "radius": 2,
+            "intensity": 3
+          }
+        ],
+        "active_commitments": []
+      },
+      "retrieval_count": 0,
+      "dominant_tensions": [
+        {
+          "name": "novelty_hunger",
+          "value": 0.943
+        },
+        {
+          "name": "safety_pressure",
+          "value": 0.82
+        },
+        {
+          "name": "resource_pressure",
+          "value": 0.739
+        }
+      ],
+      "decision_type": "move",
+      "feedback": "action=move | position=18,11 | entered_danger=collapse field"
+    },
+    {
+      "day": 1,
+      "tick": 109,
+      "phase": "day",
+      "perception": {
+        "position": [
+          18,
+          11
+        ],
+        "phase": "day",
+        "tick": 109,
+        "day": 1,
+        "current_hazard": "collapse field",
+        "tile_resource": "",
+        "nearby_agents": [],
+        "nearby_resources": [
+          {
+            "kind": "berry",
+            "position": [
+              21,
+              8
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              14,
+              10
+            ],
+            "amount": 1
+          },
+          {
+            "kind": "berry",
+            "position": [
+              15,
+              8
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              18,
+              10
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              22,
+              11
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "tree",
+            "position": [
+              21,
+              9
+            ],
+            "amount": 5
+          },
+          {
+            "kind": "stone",
+            "position": [
+              17,
+              15
+            ],
+            "amount": 4
+          },
+          {
+            "kind": "tree",
+            "position": [
+              16,
+              10
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "stone",
+            "position": [
+              15,
+              15
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "tree",
+            "position": [
+              21,
+              14
+            ],
+            "amount": 3
+          }
+        ],
+        "nearby_hazards": [
+          {
+            "label": "acid fog",
+            "center": [
+              21,
+              10
+            ],
+            "radius": 1,
+            "intensity": 2
+          },
+          {
+            "label": "collapse field",
+            "center": [
+              18,
+              10
+            ],
+            "radius": 2,
+            "intensity": 3
+          }
+        ],
+        "active_commitments": []
+      },
+      "retrieval_count": 0,
+      "dominant_tensions": [
+        {
+          "name": "safety_pressure",
+          "value": 1.0
+        },
+        {
+          "name": "novelty_hunger",
+          "value": 0.943
+        },
+        {
+          "name": "resource_pressure",
+          "value": 0.739
+        }
+      ],
+      "decision_type": "move",
+      "feedback": "action=move | position=17,12 | escaped_danger=collapse field"
+    }
+  ],
+  "recent_model_events": [
+    {
+      "kind": "decision",
+      "provider": "rule",
+      "model": "builtin",
+      "reason": "builtin-heuristic",
+      "latency_ms": 0,
+      "tick": 109,
+      "day": 1,
+      "phase": "day"
+    },
+    {
+      "kind": "decision",
+      "provider": "rule",
+      "model": "builtin",
+      "reason": "builtin-heuristic",
+      "latency_ms": 0,
+      "tick": 108,
+      "day": 1,
+      "phase": "day"
+    },
+    {
+      "kind": "decision",
+      "provider": "rule",
+      "model": "builtin",
+      "reason": "builtin-heuristic",
+      "latency_ms": 0,
+      "tick": 107,
+      "day": 1,
+      "phase": "day"
+    },
+    {
+      "kind": "decision",
+      "provider": "rule",
+      "model": "builtin",
+      "reason": "builtin-heuristic",
+      "latency_ms": 0,
+      "tick": 106,
+      "day": 1,
+      "phase": "day"
+    },
+    {
+      "kind": "decision",
+      "provider": "rule",
+      "model": "builtin",
+      "reason": "builtin-heuristic",
+      "latency_ms": 0,
+      "tick": 105,
+      "day": 1,
+      "phase": "day"
+    },
+    {
+      "kind": "decision",
+      "provider": "rule",
+      "model": "builtin",
+      "reason": "builtin-heuristic",
+      "latency_ms": 0,
+      "tick": 104,
+      "day": 1,
+      "phase": "day"
+    },
+    {
+      "kind": "decision",
+      "provider": "rule",
+      "model": "builtin",
+      "reason": "builtin-heuristic",
+      "latency_ms": 0,
+      "tick": 103,
+      "day": 1,
+      "phase": "day"
+    },
+    {
+      "kind": "decision",
+      "provider": "rule",
+      "model": "builtin",
+      "reason": "builtin-heuristic",
+      "latency_ms": 0,
+      "tick": 102,
+      "day": 1,
+      "phase": "day"
+    }
+  ]
+}

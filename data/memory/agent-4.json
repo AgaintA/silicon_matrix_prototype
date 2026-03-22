@@ -1,0 +1,2974 @@
+{
+  "id": "agent-4",
+  "name": "A04",
+  "day": 1,
+  "tick": 109,
+  "mission": "Understand this world and, through open social cooperation and competition, discover the unique value only you can create for the system.",
+  "beliefs": [],
+  "short_memory": [
+    "Gave berry to A05",
+    "Moved to (24, 4)",
+    "Discovered an unfamiliar tile at (24, 4).",
+    "Moved to (25, 4)",
+    "Discovered an unfamiliar tile at (25, 4).",
+    "Gathered wood for future construction.",
+    "Gathered wood for future construction.",
+    "Gathered wood for future construction.",
+    "Moved to (25, 5)",
+    "Discovered an unfamiliar tile at (25, 5)."
+  ],
+  "inventory": {
+    "berry": 3,
+    "wood": 16,
+    "stone": 22
+  },
+  "stats": {
+    "energy": 31,
+    "health": 100,
+    "sanity": 100,
+    "boredom": 0,
+    "social_reward": 26,
+    "intrinsic_reward": 30.0,
+    "cumulative_curiosity": 96.1,
+    "trade_cooldown": 0
+  },
+  "personality": {
+    "curiosity": 0.877,
+    "altruism": 0.542,
+    "ambition": 0.485,
+    "stability": 0.63
+  },
+  "feedback_profile": {
+    "safety_bias": 0.0,
+    "resource_bias": 0.734,
+    "social_bias": 0.173,
+    "novelty_bias": 0.835,
+    "continuity_bias": 0.074,
+    "ambition_bias": 0.0,
+    "uncertainty_bias": -0.012
+  },
+  "stable_bias_profile": {
+    "safety_bias": 0.0,
+    "resource_bias": 0.0,
+    "social_bias": 0.0,
+    "novelty_bias": 0.0,
+    "continuity_bias": 0.0,
+    "ambition_bias": 0.0,
+    "uncertainty_bias": 0.0
+  },
+  "mission_history": [
+    "Understand this world and, through open social cooperation and competition, discover the unique value only you can create for the system."
+  ],
+  "motivation_history": [],
+  "bias_history": [],
+  "long_term_memory": [],
+  "known_agents_count": 3,
+  "visited_tiles_count": 44,
+  "cooperative_actions": 5,
+  "fulfilled_commitments": 1,
+  "broken_commitments": 0,
+  "active_commitments": [
+    {
+      "id": "commitment-3",
+      "kind": "trade",
+      "proposer_id": "agent-4",
+      "target_id": "agent-1",
+      "offer_item": "wood",
+      "request_item": "stone",
+      "status": "open",
+      "created_day": 1,
+      "due_day": 2,
+      "accepted_day": null,
+      "fulfilled_day": null,
+      "breached_day": null,
+      "declined_day": null
+    }
+  ],
+  "curiosity_events": 56,
+  "last_provider": "rule",
+  "last_model": "builtin",
+  "last_decision_reason": "builtin-heuristic",
+  "last_decision_preview": "",
+  "last_decision_prompt_preview": "",
+  "last_decision_latency_ms": 0,
+  "last_reflection_source": "rule",
+  "last_reflection_reason": "",
+  "last_reflection_preview": "",
+  "last_reflection_prompt_preview": "",
+  "last_reflection_latency_ms": 0,
+  "last_feedback": "action=move | position=25,5 | intrinsic=+1.4",
+  "cycle_history": [
+    {
+      "day": 1,
+      "tick": 92,
+      "phase": "day",
+      "perception": {
+        "position": [
+          20,
+          4
+        ],
+        "phase": "day",
+        "tick": 92,
+        "day": 1,
+        "current_hazard": "",
+        "tile_resource": "",
+        "nearby_agents": [
+          {
+            "id": "agent-5",
+            "name": "A05",
+            "position": [
+              22,
+              2
+            ],
+            "energy": 37,
+            "health": 100,
+            "last_action": "move",
+            "danger": ""
+          }
+        ],
+        "nearby_resources": [
+          {
+            "kind": "berry",
+            "position": [
+              19,
+              1
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              21,
+              8
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              23,
+              6
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              24,
+              6
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              23,
+              7
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              19,
+              2
+            ],
+            "amount": 2
+          },
+          {
+            "kind": "berry",
+            "position": [
+              21,
+              3
+            ],
+            "amount": 2
+          },
+          {
+            "kind": "tree",
+            "position": [
+              19,
+              6
+            ],
+            "amount": 5
+          },
+          {
+            "kind": "stone",
+            "position": [
+              22,
+              4
+            ],
+            "amount": 1
+          }
+        ],
+        "nearby_hazards": [
+          {
+            "label": "signal storm",
+            "center": [
+              23,
+              5
+            ],
+            "radius": 1,
+            "intensity": 2
+          }
+        ],
+        "active_commitments": [
+          {
+            "id": "commitment-3",
+            "kind": "trade",
+            "proposer_id": "agent-4",
+            "target_id": "agent-1",
+            "offer_item": "wood",
+            "request_item": "stone",
+            "status": "open",
+            "created_day": 1,
+            "due_day": 2,
+            "accepted_day": null,
+            "fulfilled_day": null,
+            "breached_day": null,
+            "declined_day": null
+          }
+        ]
+      },
+      "retrieval_count": 0,
+      "dominant_tensions": [
+        {
+          "name": "continuity_pressure",
+          "value": 0.559
+        },
+        {
+          "name": "ambition_pull",
+          "value": 0.389
+        },
+        {
+          "name": "novelty_hunger",
+          "value": 0.369
+        }
+      ],
+      "decision_type": "move",
+      "feedback": "action=move | position=21,3 | intrinsic=+0.4"
+    },
+    {
+      "day": 1,
+      "tick": 93,
+      "phase": "day",
+      "perception": {
+        "position": [
+          21,
+          3
+        ],
+        "phase": "day",
+        "tick": 93,
+        "day": 1,
+        "current_hazard": "",
+        "tile_resource": "berry",
+        "nearby_agents": [
+          {
+            "id": "agent-5",
+            "name": "A05",
+            "position": [
+              21,
+              3
+            ],
+            "energy": 36,
+            "health": 100,
+            "last_action": "move",
+            "danger": ""
+          }
+        ],
+        "nearby_resources": [
+          {
+            "kind": "berry",
+            "position": [
+              19,
+              1
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              23,
+              6
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              24,
+              6
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              23,
+              7
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              19,
+              2
+            ],
+            "amount": 2
+          },
+          {
+            "kind": "berry",
+            "position": [
+              21,
+              3
+            ],
+            "amount": 2
+          },
+          {
+            "kind": "tree",
+            "position": [
+              19,
+              6
+            ],
+            "amount": 5
+          },
+          {
+            "kind": "tree",
+            "position": [
+              25,
+              3
+            ],
+            "amount": 5
+          },
+          {
+            "kind": "tree",
+            "position": [
+              25,
+              1
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "stone",
+            "position": [
+              22,
+              4
+            ],
+            "amount": 1
+          },
+          {
+            "kind": "tree",
+            "position": [
+              25,
+              4
+            ],
+            "amount": 3
+          }
+        ],
+        "nearby_hazards": [
+          {
+            "label": "signal storm",
+            "center": [
+              23,
+              5
+            ],
+            "radius": 1,
+            "intensity": 2
+          }
+        ],
+        "active_commitments": [
+          {
+            "id": "commitment-3",
+            "kind": "trade",
+            "proposer_id": "agent-4",
+            "target_id": "agent-1",
+            "offer_item": "wood",
+            "request_item": "stone",
+            "status": "open",
+            "created_day": 1,
+            "due_day": 2,
+            "accepted_day": null,
+            "fulfilled_day": null,
+            "breached_day": null,
+            "declined_day": null
+          }
+        ]
+      },
+      "retrieval_count": 0,
+      "dominant_tensions": [
+        {
+          "name": "continuity_pressure",
+          "value": 0.559
+        },
+        {
+          "name": "ambition_pull",
+          "value": 0.389
+        },
+        {
+          "name": "novelty_hunger",
+          "value": 0.369
+        }
+      ],
+      "decision_type": "move",
+      "feedback": "action=move | position=22,3 | intrinsic=+0.4"
+    },
+    {
+      "day": 1,
+      "tick": 94,
+      "phase": "day",
+      "perception": {
+        "position": [
+          22,
+          3
+        ],
+        "phase": "day",
+        "tick": 94,
+        "day": 1,
+        "current_hazard": "",
+        "tile_resource": "",
+        "nearby_agents": [
+          {
+            "id": "agent-5",
+            "name": "A05",
+            "position": [
+              22,
+              4
+            ],
+            "energy": 35,
+            "health": 100,
+            "last_action": "move",
+            "danger": ""
+          }
+        ],
+        "nearby_resources": [
+          {
+            "kind": "berry",
+            "position": [
+              19,
+              1
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              23,
+              6
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              24,
+              6
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              23,
+              7
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              19,
+              2
+            ],
+            "amount": 2
+          },
+          {
+            "kind": "berry",
+            "position": [
+              21,
+              3
+            ],
+            "amount": 2
+          },
+          {
+            "kind": "tree",
+            "position": [
+              19,
+              6
+            ],
+            "amount": 5
+          },
+          {
+            "kind": "tree",
+            "position": [
+              25,
+              3
+            ],
+            "amount": 5
+          },
+          {
+            "kind": "tree",
+            "position": [
+              25,
+              1
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "stone",
+            "position": [
+              22,
+              4
+            ],
+            "amount": 1
+          },
+          {
+            "kind": "tree",
+            "position": [
+              25,
+              4
+            ],
+            "amount": 3
+          }
+        ],
+        "nearby_hazards": [
+          {
+            "label": "signal storm",
+            "center": [
+              23,
+              5
+            ],
+            "radius": 1,
+            "intensity": 2
+          }
+        ],
+        "active_commitments": [
+          {
+            "id": "commitment-3",
+            "kind": "trade",
+            "proposer_id": "agent-4",
+            "target_id": "agent-1",
+            "offer_item": "wood",
+            "request_item": "stone",
+            "status": "open",
+            "created_day": 1,
+            "due_day": 2,
+            "accepted_day": null,
+            "fulfilled_day": null,
+            "breached_day": null,
+            "declined_day": null
+          }
+        ]
+      },
+      "retrieval_count": 0,
+      "dominant_tensions": [
+        {
+          "name": "continuity_pressure",
+          "value": 0.559
+        },
+        {
+          "name": "ambition_pull",
+          "value": 0.389
+        },
+        {
+          "name": "novelty_hunger",
+          "value": 0.368
+        }
+      ],
+      "decision_type": "move",
+      "feedback": "action=move | position=23,3 | intrinsic=+0.4"
+    },
+    {
+      "day": 1,
+      "tick": 95,
+      "phase": "day",
+      "perception": {
+        "position": [
+          23,
+          3
+        ],
+        "phase": "day",
+        "tick": 95,
+        "day": 1,
+        "current_hazard": "",
+        "tile_resource": "",
+        "nearby_agents": [
+          {
+            "id": "agent-5",
+            "name": "A05",
+            "position": [
+              22,
+              4
+            ],
+            "energy": 34,
+            "health": 100,
+            "last_action": "gather",
+            "danger": ""
+          }
+        ],
+        "nearby_resources": [
+          {
+            "kind": "berry",
+            "position": [
+              19,
+              1
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              23,
+              6
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              24,
+              6
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              23,
+              7
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              19,
+              2
+            ],
+            "amount": 2
+          },
+          {
+            "kind": "berry",
+            "position": [
+              21,
+              3
+            ],
+            "amount": 2
+          },
+          {
+            "kind": "tree",
+            "position": [
+              19,
+              6
+            ],
+            "amount": 5
+          },
+          {
+            "kind": "tree",
+            "position": [
+              25,
+              3
+            ],
+            "amount": 5
+          },
+          {
+            "kind": "tree",
+            "position": [
+              25,
+              1
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "stone",
+            "position": [
+              27,
+              1
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "tree",
+            "position": [
+              25,
+              4
+            ],
+            "amount": 3
+          }
+        ],
+        "nearby_hazards": [
+          {
+            "label": "signal storm",
+            "center": [
+              23,
+              5
+            ],
+            "radius": 1,
+            "intensity": 2
+          }
+        ],
+        "active_commitments": [
+          {
+            "id": "commitment-3",
+            "kind": "trade",
+            "proposer_id": "agent-4",
+            "target_id": "agent-1",
+            "offer_item": "wood",
+            "request_item": "stone",
+            "status": "open",
+            "created_day": 1,
+            "due_day": 2,
+            "accepted_day": null,
+            "fulfilled_day": null,
+            "breached_day": null,
+            "declined_day": null
+          }
+        ]
+      },
+      "retrieval_count": 0,
+      "dominant_tensions": [
+        {
+          "name": "continuity_pressure",
+          "value": 0.559
+        },
+        {
+          "name": "ambition_pull",
+          "value": 0.389
+        },
+        {
+          "name": "novelty_hunger",
+          "value": 0.368
+        }
+      ],
+      "decision_type": "move",
+      "feedback": "action=move | position=24,3 | intrinsic=+0.4"
+    },
+    {
+      "day": 1,
+      "tick": 96,
+      "phase": "day",
+      "perception": {
+        "position": [
+          24,
+          3
+        ],
+        "phase": "day",
+        "tick": 96,
+        "day": 1,
+        "current_hazard": "",
+        "tile_resource": "",
+        "nearby_agents": [
+          {
+            "id": "agent-5",
+            "name": "A05",
+            "position": [
+              22,
+              4
+            ],
+            "energy": 33,
+            "health": 100,
+            "last_action": "offer_trade",
+            "danger": ""
+          }
+        ],
+        "nearby_resources": [
+          {
+            "kind": "berry",
+            "position": [
+              23,
+              6
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              24,
+              6
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              23,
+              7
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              21,
+              3
+            ],
+            "amount": 2
+          },
+          {
+            "kind": "tree",
+            "position": [
+              25,
+              3
+            ],
+            "amount": 5
+          },
+          {
+            "kind": "tree",
+            "position": [
+              25,
+              1
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "stone",
+            "position": [
+              27,
+              1
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "tree",
+            "position": [
+              25,
+              4
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "tree",
+            "position": [
+              25,
+              5
+            ],
+            "amount": 3
+          }
+        ],
+        "nearby_hazards": [
+          {
+            "label": "signal storm",
+            "center": [
+              23,
+              5
+            ],
+            "radius": 1,
+            "intensity": 2
+          }
+        ],
+        "active_commitments": [
+          {
+            "id": "commitment-3",
+            "kind": "trade",
+            "proposer_id": "agent-4",
+            "target_id": "agent-1",
+            "offer_item": "wood",
+            "request_item": "stone",
+            "status": "open",
+            "created_day": 1,
+            "due_day": 2,
+            "accepted_day": null,
+            "fulfilled_day": null,
+            "breached_day": null,
+            "declined_day": null
+          }
+        ]
+      },
+      "retrieval_count": 0,
+      "dominant_tensions": [
+        {
+          "name": "continuity_pressure",
+          "value": 0.559
+        },
+        {
+          "name": "ambition_pull",
+          "value": 0.389
+        },
+        {
+          "name": "novelty_hunger",
+          "value": 0.367
+        }
+      ],
+      "decision_type": "move",
+      "feedback": "action=move | position=25,3 | intrinsic=+0.4"
+    },
+    {
+      "day": 1,
+      "tick": 97,
+      "phase": "day",
+      "perception": {
+        "position": [
+          25,
+          3
+        ],
+        "phase": "day",
+        "tick": 97,
+        "day": 1,
+        "current_hazard": "",
+        "tile_resource": "tree",
+        "nearby_agents": [
+          {
+            "id": "agent-5",
+            "name": "A05",
+            "position": [
+              23,
+              4
+            ],
+            "energy": 32,
+            "health": 100,
+            "last_action": "move",
+            "danger": "signal storm"
+          }
+        ],
+        "nearby_resources": [
+          {
+            "kind": "berry",
+            "position": [
+              23,
+              6
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              24,
+              6
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              23,
+              7
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              21,
+              3
+            ],
+            "amount": 2
+          },
+          {
+            "kind": "tree",
+            "position": [
+              25,
+              3
+            ],
+            "amount": 5
+          },
+          {
+            "kind": "tree",
+            "position": [
+              25,
+              1
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "stone",
+            "position": [
+              27,
+              1
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "tree",
+            "position": [
+              25,
+              4
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "tree",
+            "position": [
+              25,
+              5
+            ],
+            "amount": 3
+          }
+        ],
+        "nearby_hazards": [
+          {
+            "label": "signal storm",
+            "center": [
+              23,
+              5
+            ],
+            "radius": 1,
+            "intensity": 2
+          }
+        ],
+        "active_commitments": [
+          {
+            "id": "commitment-3",
+            "kind": "trade",
+            "proposer_id": "agent-4",
+            "target_id": "agent-1",
+            "offer_item": "wood",
+            "request_item": "stone",
+            "status": "open",
+            "created_day": 1,
+            "due_day": 2,
+            "accepted_day": null,
+            "fulfilled_day": null,
+            "breached_day": null,
+            "declined_day": null
+          }
+        ]
+      },
+      "retrieval_count": 0,
+      "dominant_tensions": [
+        {
+          "name": "continuity_pressure",
+          "value": 0.558
+        },
+        {
+          "name": "social_pull",
+          "value": 0.51
+        },
+        {
+          "name": "ambition_pull",
+          "value": 0.389
+        }
+      ],
+      "decision_type": "give",
+      "feedback": "action=give | inventory=berry:-1 | social=+2 | intrinsic=+0.4"
+    },
+    {
+      "day": 1,
+      "tick": 98,
+      "phase": "day",
+      "perception": {
+        "position": [
+          25,
+          3
+        ],
+        "phase": "day",
+        "tick": 98,
+        "day": 1,
+        "current_hazard": "",
+        "tile_resource": "tree",
+        "nearby_agents": [
+          {
+            "id": "agent-5",
+            "name": "A05",
+            "position": [
+              22,
+              4
+            ],
+            "energy": 41,
+            "health": 99,
+            "last_action": "move",
+            "danger": ""
+          }
+        ],
+        "nearby_resources": [
+          {
+            "kind": "berry",
+            "position": [
+              23,
+              6
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              24,
+              6
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              23,
+              7
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              21,
+              3
+            ],
+            "amount": 2
+          },
+          {
+            "kind": "tree",
+            "position": [
+              25,
+              3
+            ],
+            "amount": 5
+          },
+          {
+            "kind": "tree",
+            "position": [
+              25,
+              1
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "stone",
+            "position": [
+              27,
+              1
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "tree",
+            "position": [
+              25,
+              4
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "tree",
+            "position": [
+              25,
+              5
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "stone",
+            "position": [
+              23,
+              6
+            ],
+            "amount": 3
+          }
+        ],
+        "nearby_hazards": [
+          {
+            "label": "signal storm",
+            "center": [
+              23,
+              5
+            ],
+            "radius": 1,
+            "intensity": 2
+          }
+        ],
+        "active_commitments": [
+          {
+            "id": "commitment-3",
+            "kind": "trade",
+            "proposer_id": "agent-4",
+            "target_id": "agent-1",
+            "offer_item": "wood",
+            "request_item": "stone",
+            "status": "open",
+            "created_day": 1,
+            "due_day": 2,
+            "accepted_day": null,
+            "fulfilled_day": null,
+            "breached_day": null,
+            "declined_day": null
+          }
+        ]
+      },
+      "retrieval_count": 0,
+      "dominant_tensions": [
+        {
+          "name": "continuity_pressure",
+          "value": 0.577
+        },
+        {
+          "name": "ambition_pull",
+          "value": 0.402
+        },
+        {
+          "name": "novelty_hunger",
+          "value": 0.372
+        }
+      ],
+      "decision_type": "gather",
+      "feedback": "action=gather | inventory=wood:+1"
+    },
+    {
+      "day": 1,
+      "tick": 99,
+      "phase": "day",
+      "perception": {
+        "position": [
+          25,
+          3
+        ],
+        "phase": "day",
+        "tick": 99,
+        "day": 1,
+        "current_hazard": "",
+        "tile_resource": "tree",
+        "nearby_agents": [],
+        "nearby_resources": [
+          {
+            "kind": "berry",
+            "position": [
+              23,
+              6
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              24,
+              6
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              23,
+              7
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              21,
+              3
+            ],
+            "amount": 2
+          },
+          {
+            "kind": "tree",
+            "position": [
+              25,
+              3
+            ],
+            "amount": 4
+          },
+          {
+            "kind": "tree",
+            "position": [
+              25,
+              1
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "stone",
+            "position": [
+              27,
+              1
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "tree",
+            "position": [
+              25,
+              4
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "tree",
+            "position": [
+              25,
+              5
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "stone",
+            "position": [
+              23,
+              6
+            ],
+            "amount": 3
+          }
+        ],
+        "nearby_hazards": [
+          {
+            "label": "signal storm",
+            "center": [
+              23,
+              5
+            ],
+            "radius": 1,
+            "intensity": 2
+          }
+        ],
+        "active_commitments": [
+          {
+            "id": "commitment-3",
+            "kind": "trade",
+            "proposer_id": "agent-4",
+            "target_id": "agent-1",
+            "offer_item": "wood",
+            "request_item": "stone",
+            "status": "open",
+            "created_day": 1,
+            "due_day": 2,
+            "accepted_day": null,
+            "fulfilled_day": null,
+            "breached_day": null,
+            "declined_day": null
+          }
+        ]
+      },
+      "retrieval_count": 0,
+      "dominant_tensions": [
+        {
+          "name": "continuity_pressure",
+          "value": 0.577
+        },
+        {
+          "name": "ambition_pull",
+          "value": 0.402
+        },
+        {
+          "name": "novelty_hunger",
+          "value": 0.369
+        }
+      ],
+      "decision_type": "gather",
+      "feedback": "action=gather | inventory=wood:+1"
+    },
+    {
+      "day": 1,
+      "tick": 100,
+      "phase": "day",
+      "perception": {
+        "position": [
+          25,
+          3
+        ],
+        "phase": "day",
+        "tick": 100,
+        "day": 1,
+        "current_hazard": "",
+        "tile_resource": "tree",
+        "nearby_agents": [
+          {
+            "id": "agent-5",
+            "name": "A05",
+            "position": [
+              22,
+              3
+            ],
+            "energy": 39,
+            "health": 100,
+            "last_action": "move",
+            "danger": ""
+          }
+        ],
+        "nearby_resources": [
+          {
+            "kind": "berry",
+            "position": [
+              23,
+              6
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              24,
+              6
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              23,
+              7
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              21,
+              3
+            ],
+            "amount": 2
+          },
+          {
+            "kind": "tree",
+            "position": [
+              25,
+              3
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "tree",
+            "position": [
+              25,
+              1
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "stone",
+            "position": [
+              27,
+              1
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "tree",
+            "position": [
+              25,
+              4
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "tree",
+            "position": [
+              25,
+              5
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "stone",
+            "position": [
+              23,
+              6
+            ],
+            "amount": 3
+          }
+        ],
+        "nearby_hazards": [
+          {
+            "label": "signal storm",
+            "center": [
+              23,
+              5
+            ],
+            "radius": 1,
+            "intensity": 2
+          }
+        ],
+        "active_commitments": [
+          {
+            "id": "commitment-3",
+            "kind": "trade",
+            "proposer_id": "agent-4",
+            "target_id": "agent-1",
+            "offer_item": "wood",
+            "request_item": "stone",
+            "status": "open",
+            "created_day": 1,
+            "due_day": 2,
+            "accepted_day": null,
+            "fulfilled_day": null,
+            "breached_day": null,
+            "declined_day": null
+          }
+        ]
+      },
+      "retrieval_count": 0,
+      "dominant_tensions": [
+        {
+          "name": "continuity_pressure",
+          "value": 0.576
+        },
+        {
+          "name": "ambition_pull",
+          "value": 0.402
+        },
+        {
+          "name": "novelty_hunger",
+          "value": 0.366
+        }
+      ],
+      "decision_type": "gather",
+      "feedback": "action=gather | inventory=wood:+1"
+    },
+    {
+      "day": 1,
+      "tick": 101,
+      "phase": "day",
+      "perception": {
+        "position": [
+          25,
+          3
+        ],
+        "phase": "day",
+        "tick": 101,
+        "day": 1,
+        "current_hazard": "",
+        "tile_resource": "tree",
+        "nearby_agents": [
+          {
+            "id": "agent-5",
+            "name": "A05",
+            "position": [
+              22,
+              3
+            ],
+            "energy": 38,
+            "health": 100,
+            "last_action": "give",
+            "danger": ""
+          }
+        ],
+        "nearby_resources": [
+          {
+            "kind": "berry",
+            "position": [
+              23,
+              6
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              24,
+              6
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              23,
+              7
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              21,
+              3
+            ],
+            "amount": 2
+          },
+          {
+            "kind": "tree",
+            "position": [
+              25,
+              3
+            ],
+            "amount": 2
+          },
+          {
+            "kind": "tree",
+            "position": [
+              25,
+              1
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "stone",
+            "position": [
+              27,
+              1
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "tree",
+            "position": [
+              25,
+              4
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "tree",
+            "position": [
+              25,
+              5
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "stone",
+            "position": [
+              23,
+              6
+            ],
+            "amount": 3
+          }
+        ],
+        "nearby_hazards": [
+          {
+            "label": "signal storm",
+            "center": [
+              23,
+              5
+            ],
+            "radius": 1,
+            "intensity": 2
+          }
+        ],
+        "active_commitments": [
+          {
+            "id": "commitment-3",
+            "kind": "trade",
+            "proposer_id": "agent-4",
+            "target_id": "agent-1",
+            "offer_item": "wood",
+            "request_item": "stone",
+            "status": "open",
+            "created_day": 1,
+            "due_day": 2,
+            "accepted_day": null,
+            "fulfilled_day": null,
+            "breached_day": null,
+            "declined_day": null
+          }
+        ]
+      },
+      "retrieval_count": 0,
+      "dominant_tensions": [
+        {
+          "name": "continuity_pressure",
+          "value": 0.59
+        },
+        {
+          "name": "ambition_pull",
+          "value": 0.415
+        },
+        {
+          "name": "novelty_hunger",
+          "value": 0.363
+        }
+      ],
+      "decision_type": "gather",
+      "feedback": "action=gather | inventory=wood:+1"
+    },
+    {
+      "day": 1,
+      "tick": 102,
+      "phase": "day",
+      "perception": {
+        "position": [
+          25,
+          3
+        ],
+        "phase": "day",
+        "tick": 102,
+        "day": 1,
+        "current_hazard": "",
+        "tile_resource": "tree",
+        "nearby_agents": [
+          {
+            "id": "agent-5",
+            "name": "A05",
+            "position": [
+              22,
+              3
+            ],
+            "energy": 37,
+            "health": 100,
+            "last_action": "offer_trade",
+            "danger": ""
+          }
+        ],
+        "nearby_resources": [
+          {
+            "kind": "berry",
+            "position": [
+              23,
+              6
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              24,
+              6
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              23,
+              7
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              21,
+              3
+            ],
+            "amount": 2
+          },
+          {
+            "kind": "tree",
+            "position": [
+              25,
+              3
+            ],
+            "amount": 1
+          },
+          {
+            "kind": "tree",
+            "position": [
+              25,
+              1
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "stone",
+            "position": [
+              27,
+              1
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "tree",
+            "position": [
+              25,
+              4
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "tree",
+            "position": [
+              25,
+              5
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "stone",
+            "position": [
+              23,
+              6
+            ],
+            "amount": 3
+          }
+        ],
+        "nearby_hazards": [
+          {
+            "label": "signal storm",
+            "center": [
+              23,
+              5
+            ],
+            "radius": 1,
+            "intensity": 2
+          }
+        ],
+        "active_commitments": [
+          {
+            "id": "commitment-3",
+            "kind": "trade",
+            "proposer_id": "agent-4",
+            "target_id": "agent-1",
+            "offer_item": "wood",
+            "request_item": "stone",
+            "status": "open",
+            "created_day": 1,
+            "due_day": 2,
+            "accepted_day": null,
+            "fulfilled_day": null,
+            "breached_day": null,
+            "declined_day": null
+          }
+        ]
+      },
+      "retrieval_count": 0,
+      "dominant_tensions": [
+        {
+          "name": "continuity_pressure",
+          "value": 0.589
+        },
+        {
+          "name": "ambition_pull",
+          "value": 0.415
+        },
+        {
+          "name": "novelty_hunger",
+          "value": 0.36
+        }
+      ],
+      "decision_type": "gather",
+      "feedback": "action=gather | inventory=wood:+1"
+    },
+    {
+      "day": 1,
+      "tick": 103,
+      "phase": "day",
+      "perception": {
+        "position": [
+          25,
+          3
+        ],
+        "phase": "day",
+        "tick": 103,
+        "day": 1,
+        "current_hazard": "",
+        "tile_resource": "",
+        "nearby_agents": [
+          {
+            "id": "agent-5",
+            "name": "A05",
+            "position": [
+              23,
+              4
+            ],
+            "energy": 36,
+            "health": 100,
+            "last_action": "move",
+            "danger": "signal storm"
+          }
+        ],
+        "nearby_resources": [
+          {
+            "kind": "berry",
+            "position": [
+              23,
+              6
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              24,
+              6
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              23,
+              7
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              21,
+              3
+            ],
+            "amount": 2
+          },
+          {
+            "kind": "tree",
+            "position": [
+              25,
+              1
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "stone",
+            "position": [
+              27,
+              1
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "tree",
+            "position": [
+              25,
+              4
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "tree",
+            "position": [
+              25,
+              5
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "stone",
+            "position": [
+              23,
+              6
+            ],
+            "amount": 3
+          }
+        ],
+        "nearby_hazards": [
+          {
+            "label": "signal storm",
+            "center": [
+              23,
+              5
+            ],
+            "radius": 1,
+            "intensity": 2
+          }
+        ],
+        "active_commitments": [
+          {
+            "id": "commitment-3",
+            "kind": "trade",
+            "proposer_id": "agent-4",
+            "target_id": "agent-1",
+            "offer_item": "wood",
+            "request_item": "stone",
+            "status": "open",
+            "created_day": 1,
+            "due_day": 2,
+            "accepted_day": null,
+            "fulfilled_day": null,
+            "breached_day": null,
+            "declined_day": null
+          }
+        ]
+      },
+      "retrieval_count": 0,
+      "dominant_tensions": [
+        {
+          "name": "continuity_pressure",
+          "value": 0.589
+        },
+        {
+          "name": "social_pull",
+          "value": 0.52
+        },
+        {
+          "name": "ambition_pull",
+          "value": 0.415
+        }
+      ],
+      "decision_type": "give",
+      "feedback": "action=give | inventory=berry:-1 | social=+2 | intrinsic=+2.1"
+    },
+    {
+      "day": 1,
+      "tick": 104,
+      "phase": "day",
+      "perception": {
+        "position": [
+          25,
+          3
+        ],
+        "phase": "day",
+        "tick": 104,
+        "day": 1,
+        "current_hazard": "",
+        "tile_resource": "",
+        "nearby_agents": [
+          {
+            "id": "agent-5",
+            "name": "A05",
+            "position": [
+              22,
+              4
+            ],
+            "energy": 45,
+            "health": 99,
+            "last_action": "move",
+            "danger": ""
+          }
+        ],
+        "nearby_resources": [
+          {
+            "kind": "berry",
+            "position": [
+              23,
+              6
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              24,
+              6
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              23,
+              7
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              21,
+              3
+            ],
+            "amount": 2
+          },
+          {
+            "kind": "tree",
+            "position": [
+              25,
+              1
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "stone",
+            "position": [
+              27,
+              1
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "tree",
+            "position": [
+              25,
+              4
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "tree",
+            "position": [
+              25,
+              5
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "stone",
+            "position": [
+              23,
+              6
+            ],
+            "amount": 3
+          }
+        ],
+        "nearby_hazards": [
+          {
+            "label": "signal storm",
+            "center": [
+              23,
+              5
+            ],
+            "radius": 1,
+            "intensity": 2
+          }
+        ],
+        "active_commitments": [
+          {
+            "id": "commitment-3",
+            "kind": "trade",
+            "proposer_id": "agent-4",
+            "target_id": "agent-1",
+            "offer_item": "wood",
+            "request_item": "stone",
+            "status": "open",
+            "created_day": 1,
+            "due_day": 2,
+            "accepted_day": null,
+            "fulfilled_day": null,
+            "breached_day": null,
+            "declined_day": null
+          }
+        ]
+      },
+      "retrieval_count": 0,
+      "dominant_tensions": [
+        {
+          "name": "continuity_pressure",
+          "value": 0.607
+        },
+        {
+          "name": "ambition_pull",
+          "value": 0.429
+        },
+        {
+          "name": "novelty_hunger",
+          "value": 0.359
+        }
+      ],
+      "decision_type": "move",
+      "feedback": "action=move | position=24,4 | intrinsic=+0.4"
+    },
+    {
+      "day": 1,
+      "tick": 105,
+      "phase": "day",
+      "perception": {
+        "position": [
+          24,
+          4
+        ],
+        "phase": "day",
+        "tick": 105,
+        "day": 1,
+        "current_hazard": "",
+        "tile_resource": "",
+        "nearby_agents": [
+          {
+            "id": "agent-5",
+            "name": "A05",
+            "position": [
+              22,
+              4
+            ],
+            "energy": 44,
+            "health": 100,
+            "last_action": "offer_trade",
+            "danger": ""
+          }
+        ],
+        "nearby_resources": [
+          {
+            "kind": "berry",
+            "position": [
+              21,
+              8
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              23,
+              6
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              24,
+              6
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              27,
+              8
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              23,
+              7
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              21,
+              3
+            ],
+            "amount": 2
+          },
+          {
+            "kind": "tree",
+            "position": [
+              25,
+              1
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "stone",
+            "position": [
+              27,
+              1
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "tree",
+            "position": [
+              25,
+              4
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "tree",
+            "position": [
+              25,
+              5
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "stone",
+            "position": [
+              23,
+              6
+            ],
+            "amount": 3
+          }
+        ],
+        "nearby_hazards": [
+          {
+            "label": "signal storm",
+            "center": [
+              23,
+              5
+            ],
+            "radius": 1,
+            "intensity": 2
+          }
+        ],
+        "active_commitments": [
+          {
+            "id": "commitment-3",
+            "kind": "trade",
+            "proposer_id": "agent-4",
+            "target_id": "agent-1",
+            "offer_item": "wood",
+            "request_item": "stone",
+            "status": "open",
+            "created_day": 1,
+            "due_day": 2,
+            "accepted_day": null,
+            "fulfilled_day": null,
+            "breached_day": null,
+            "declined_day": null
+          }
+        ]
+      },
+      "retrieval_count": 0,
+      "dominant_tensions": [
+        {
+          "name": "continuity_pressure",
+          "value": 0.607
+        },
+        {
+          "name": "ambition_pull",
+          "value": 0.429
+        },
+        {
+          "name": "novelty_hunger",
+          "value": 0.363
+        }
+      ],
+      "decision_type": "move",
+      "feedback": "action=move | position=25,4 | intrinsic=+0.4"
+    },
+    {
+      "day": 1,
+      "tick": 106,
+      "phase": "day",
+      "perception": {
+        "position": [
+          25,
+          4
+        ],
+        "phase": "day",
+        "tick": 106,
+        "day": 1,
+        "current_hazard": "",
+        "tile_resource": "tree",
+        "nearby_agents": [],
+        "nearby_resources": [
+          {
+            "kind": "berry",
+            "position": [
+              21,
+              8
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              23,
+              6
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              24,
+              6
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              27,
+              8
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              23,
+              7
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              21,
+              3
+            ],
+            "amount": 2
+          },
+          {
+            "kind": "tree",
+            "position": [
+              25,
+              1
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "stone",
+            "position": [
+              27,
+              1
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "tree",
+            "position": [
+              25,
+              4
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "tree",
+            "position": [
+              25,
+              5
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "stone",
+            "position": [
+              23,
+              6
+            ],
+            "amount": 3
+          }
+        ],
+        "nearby_hazards": [
+          {
+            "label": "signal storm",
+            "center": [
+              23,
+              5
+            ],
+            "radius": 1,
+            "intensity": 2
+          }
+        ],
+        "active_commitments": [
+          {
+            "id": "commitment-3",
+            "kind": "trade",
+            "proposer_id": "agent-4",
+            "target_id": "agent-1",
+            "offer_item": "wood",
+            "request_item": "stone",
+            "status": "open",
+            "created_day": 1,
+            "due_day": 2,
+            "accepted_day": null,
+            "fulfilled_day": null,
+            "breached_day": null,
+            "declined_day": null
+          }
+        ]
+      },
+      "retrieval_count": 0,
+      "dominant_tensions": [
+        {
+          "name": "continuity_pressure",
+          "value": 0.607
+        },
+        {
+          "name": "ambition_pull",
+          "value": 0.429
+        },
+        {
+          "name": "novelty_hunger",
+          "value": 0.367
+        }
+      ],
+      "decision_type": "gather",
+      "feedback": "action=gather | inventory=wood:+1"
+    },
+    {
+      "day": 1,
+      "tick": 107,
+      "phase": "day",
+      "perception": {
+        "position": [
+          25,
+          4
+        ],
+        "phase": "day",
+        "tick": 107,
+        "day": 1,
+        "current_hazard": "",
+        "tile_resource": "tree",
+        "nearby_agents": [
+          {
+            "id": "agent-5",
+            "name": "A05",
+            "position": [
+              22,
+              4
+            ],
+            "energy": 42,
+            "health": 100,
+            "last_action": "move",
+            "danger": ""
+          }
+        ],
+        "nearby_resources": [
+          {
+            "kind": "berry",
+            "position": [
+              21,
+              8
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              23,
+              6
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              24,
+              6
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              27,
+              8
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              23,
+              7
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              21,
+              3
+            ],
+            "amount": 2
+          },
+          {
+            "kind": "tree",
+            "position": [
+              25,
+              1
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "stone",
+            "position": [
+              27,
+              1
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "tree",
+            "position": [
+              25,
+              4
+            ],
+            "amount": 2
+          },
+          {
+            "kind": "tree",
+            "position": [
+              25,
+              5
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "stone",
+            "position": [
+              23,
+              6
+            ],
+            "amount": 3
+          }
+        ],
+        "nearby_hazards": [
+          {
+            "label": "signal storm",
+            "center": [
+              23,
+              5
+            ],
+            "radius": 1,
+            "intensity": 2
+          }
+        ],
+        "active_commitments": [
+          {
+            "id": "commitment-3",
+            "kind": "trade",
+            "proposer_id": "agent-4",
+            "target_id": "agent-1",
+            "offer_item": "wood",
+            "request_item": "stone",
+            "status": "open",
+            "created_day": 1,
+            "due_day": 2,
+            "accepted_day": null,
+            "fulfilled_day": null,
+            "breached_day": null,
+            "declined_day": null
+          }
+        ]
+      },
+      "retrieval_count": 0,
+      "dominant_tensions": [
+        {
+          "name": "continuity_pressure",
+          "value": 0.606
+        },
+        {
+          "name": "ambition_pull",
+          "value": 0.429
+        },
+        {
+          "name": "novelty_hunger",
+          "value": 0.364
+        }
+      ],
+      "decision_type": "gather",
+      "feedback": "action=gather | inventory=wood:+1"
+    },
+    {
+      "day": 1,
+      "tick": 108,
+      "phase": "day",
+      "perception": {
+        "position": [
+          25,
+          4
+        ],
+        "phase": "day",
+        "tick": 108,
+        "day": 1,
+        "current_hazard": "",
+        "tile_resource": "tree",
+        "nearby_agents": [],
+        "nearby_resources": [
+          {
+            "kind": "berry",
+            "position": [
+              21,
+              8
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              23,
+              6
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              24,
+              6
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              27,
+              8
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              23,
+              7
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              21,
+              3
+            ],
+            "amount": 2
+          },
+          {
+            "kind": "tree",
+            "position": [
+              25,
+              1
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "stone",
+            "position": [
+              27,
+              1
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "tree",
+            "position": [
+              25,
+              4
+            ],
+            "amount": 1
+          },
+          {
+            "kind": "tree",
+            "position": [
+              25,
+              5
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "stone",
+            "position": [
+              23,
+              6
+            ],
+            "amount": 3
+          }
+        ],
+        "nearby_hazards": [
+          {
+            "label": "signal storm",
+            "center": [
+              23,
+              5
+            ],
+            "radius": 1,
+            "intensity": 2
+          }
+        ],
+        "active_commitments": [
+          {
+            "id": "commitment-3",
+            "kind": "trade",
+            "proposer_id": "agent-4",
+            "target_id": "agent-1",
+            "offer_item": "wood",
+            "request_item": "stone",
+            "status": "open",
+            "created_day": 1,
+            "due_day": 2,
+            "accepted_day": null,
+            "fulfilled_day": null,
+            "breached_day": null,
+            "declined_day": null
+          }
+        ]
+      },
+      "retrieval_count": 0,
+      "dominant_tensions": [
+        {
+          "name": "continuity_pressure",
+          "value": 0.606
+        },
+        {
+          "name": "ambition_pull",
+          "value": 0.429
+        },
+        {
+          "name": "novelty_hunger",
+          "value": 0.361
+        }
+      ],
+      "decision_type": "gather",
+      "feedback": "action=gather | inventory=wood:+1"
+    },
+    {
+      "day": 1,
+      "tick": 109,
+      "phase": "day",
+      "perception": {
+        "position": [
+          25,
+          4
+        ],
+        "phase": "day",
+        "tick": 109,
+        "day": 1,
+        "current_hazard": "",
+        "tile_resource": "",
+        "nearby_agents": [],
+        "nearby_resources": [
+          {
+            "kind": "berry",
+            "position": [
+              21,
+              8
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              23,
+              6
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              24,
+              6
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              27,
+              8
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              23,
+              7
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "berry",
+            "position": [
+              21,
+              3
+            ],
+            "amount": 2
+          },
+          {
+            "kind": "tree",
+            "position": [
+              25,
+              1
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "stone",
+            "position": [
+              27,
+              1
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "tree",
+            "position": [
+              25,
+              5
+            ],
+            "amount": 3
+          },
+          {
+            "kind": "stone",
+            "position": [
+              23,
+              6
+            ],
+            "amount": 3
+          }
+        ],
+        "nearby_hazards": [
+          {
+            "label": "signal storm",
+            "center": [
+              23,
+              5
+            ],
+            "radius": 1,
+            "intensity": 2
+          }
+        ],
+        "active_commitments": [
+          {
+            "id": "commitment-3",
+            "kind": "trade",
+            "proposer_id": "agent-4",
+            "target_id": "agent-1",
+            "offer_item": "wood",
+            "request_item": "stone",
+            "status": "open",
+            "created_day": 1,
+            "due_day": 2,
+            "accepted_day": null,
+            "fulfilled_day": null,
+            "breached_day": null,
+            "declined_day": null
+          }
+        ]
+      },
+      "retrieval_count": 0,
+      "dominant_tensions": [
+        {
+          "name": "continuity_pressure",
+          "value": 0.606
+        },
+        {
+          "name": "ambition_pull",
+          "value": 0.429
+        },
+        {
+          "name": "novelty_hunger",
+          "value": 0.358
+        }
+      ],
+      "decision_type": "move",
+      "feedback": "action=move | position=25,5 | intrinsic=+1.4"
+    }
+  ],
+  "recent_model_events": [
+    {
+      "kind": "decision",
+      "provider": "rule",
+      "model": "builtin",
+      "reason": "builtin-heuristic",
+      "latency_ms": 0,
+      "tick": 109,
+      "day": 1,
+      "phase": "day"
+    },
+    {
+      "kind": "decision",
+      "provider": "rule",
+      "model": "builtin",
+      "reason": "builtin-heuristic",
+      "latency_ms": 0,
+      "tick": 108,
+      "day": 1,
+      "phase": "day"
+    },
+    {
+      "kind": "decision",
+      "provider": "rule",
+      "model": "builtin",
+      "reason": "builtin-heuristic",
+      "latency_ms": 0,
+      "tick": 107,
+      "day": 1,
+      "phase": "day"
+    },
+    {
+      "kind": "decision",
+      "provider": "rule",
+      "model": "builtin",
+      "reason": "builtin-heuristic",
+      "latency_ms": 0,
+      "tick": 106,
+      "day": 1,
+      "phase": "day"
+    },
+    {
+      "kind": "decision",
+      "provider": "rule",
+      "model": "builtin",
+      "reason": "builtin-heuristic",
+      "latency_ms": 0,
+      "tick": 105,
+      "day": 1,
+      "phase": "day"
+    },
+    {
+      "kind": "decision",
+      "provider": "rule",
+      "model": "builtin",
+      "reason": "builtin-heuristic",
+      "latency_ms": 0,
+      "tick": 104,
+      "day": 1,
+      "phase": "day"
+    },
+    {
+      "kind": "decision",
+      "provider": "rule",
+      "model": "builtin",
+      "reason": "builtin-heuristic",
+      "latency_ms": 0,
+      "tick": 103,
+      "day": 1,
+      "phase": "day"
+    },
+    {
+      "kind": "decision",
+      "provider": "rule",
+      "model": "builtin",
+      "reason": "builtin-heuristic",
+      "latency_ms": 0,
+      "tick": 102,
+      "day": 1,
+      "phase": "day"
+    }
+  ]
+}

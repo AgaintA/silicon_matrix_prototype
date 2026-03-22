@@ -1,0 +1,391 @@
+:root {
+  --bg: #0d1318;
+  --panel: #1e2b34;
+  --panel-border: #31424c;
+  --text: #eaf1ed;
+  --muted: #9db1a6;
+  --day: #f2c66d;
+  --night: #6fa1da;
+  --berry: #ff5d73;
+  --tree: #5fa86a;
+  --stone: #a9b0ba;
+  --build: #d28f56;
+  --agent: #fff9e8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  background:
+    radial-gradient(circle at top, rgba(242, 198, 109, 0.12), transparent 24%),
+    linear-gradient(180deg, #091016, var(--bg));
+  color: var(--text);
+}
+
+.app-shell {
+  max-width: 1460px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 18px;
+}
+
+.topbar h1,
+.section-title h2,
+.agent-header h3 {
+  margin: 0;
+}
+
+.topbar p,
+.section-title p {
+  margin: 6px 0 0;
+  color: var(--muted);
+}
+
+#configMeta {
+  font-size: 13px;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.badge {
+  min-width: 48px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  text-align: center;
+  font-weight: 700;
+}
+
+.badge.day {
+  background: rgba(242, 198, 109, 0.18);
+  color: var(--day);
+}
+
+.badge.night {
+  background: rgba(111, 161, 218, 0.18);
+  color: var(--night);
+}
+
+button {
+  border: 1px solid var(--panel-border);
+  background: linear-gradient(180deg, #283740, #182128);
+  color: var(--text);
+  padding: 10px 14px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1.45fr 0.9fr;
+  gap: 18px;
+}
+
+.card {
+  background: rgba(30, 43, 52, 0.92);
+  border: 1px solid rgba(49, 66, 76, 0.92);
+  border-radius: 18px;
+  padding: 16px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18);
+}
+
+.world-panel canvas {
+  width: 100%;
+  height: auto;
+  margin-top: 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: linear-gradient(180deg, #101923, #0b131b);
+}
+
+.health-panel {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.health-card {
+  padding: 12px;
+  border-radius: 14px;
+  background: rgba(0, 0, 0, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.health-card strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 18px;
+}
+
+.health-label {
+  color: var(--muted);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.health-subtext {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.health-subtext.multiline {
+  white-space: pre-line;
+}
+
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.section-title.compact {
+  margin-bottom: 12px;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.legend i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+
+.legend .berry {
+  background: var(--berry);
+}
+
+.legend .tree {
+  background: var(--tree);
+}
+
+.legend .stone {
+  background: var(--stone);
+}
+
+.legend .hazard {
+  background: #ff9f43;
+}
+
+.legend .camp {
+  background: var(--build);
+}
+
+.legend .agent {
+  background: var(--agent);
+}
+
+.sidebar {
+  display: grid;
+  grid-template-rows: 1fr 1.1fr;
+  gap: 18px;
+}
+
+.agent-details {
+  display: grid;
+  gap: 14px;
+}
+
+.agent-details.empty {
+  color: var(--muted);
+}
+
+.agent-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.stats {
+  display: grid;
+  gap: 8px;
+}
+
+.stat-row {
+  display: grid;
+  grid-template-columns: 96px 1fr 40px;
+  gap: 10px;
+  align-items: center;
+  color: var(--muted);
+}
+
+.bar {
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+}
+
+.bar > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+}
+
+.mission,
+.memory,
+.beliefs,
+.inventory {
+  background: rgba(0, 0, 0, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 14px;
+  padding: 12px;
+}
+
+.mission p,
+.memory ul,
+.beliefs ul,
+.inventory ul {
+  margin: 8px 0 0;
+}
+
+.memory ul,
+.beliefs ul,
+.inventory ul {
+  padding-left: 18px;
+}
+
+.timeline-list li {
+  margin-bottom: 6px;
+}
+
+.preview-box {
+  margin: 8px 0 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: #d8e2da;
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.log-list {
+  display: grid;
+  gap: 10px;
+  max-height: 520px;
+  overflow: auto;
+  padding-right: 4px;
+}
+
+.log-item {
+  padding: 11px 12px;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  color: #d8e2da;
+  line-height: 1.45;
+}
+
+.log-item.speech {
+  border-color: rgba(242, 198, 109, 0.22);
+}
+
+.log-item.commitment {
+  border-color: rgba(125, 199, 255, 0.28);
+  background: rgba(125, 199, 255, 0.08);
+}
+
+.atlas-panel {
+  margin-top: 18px;
+}
+
+.atlas-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+}
+
+.heatmap-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.heatmap-card {
+  padding: 14px;
+  border-radius: 14px;
+  background: rgba(0, 0, 0, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.heatmap-card strong {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.mini-bar {
+  height: 10px;
+  margin-top: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+}
+
+.mini-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #7dc7ff, #f6c86b);
+}
+
+.atlas-card {
+  padding: 14px;
+  border-radius: 14px;
+  background: rgba(0, 0, 0, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.atlas-card h3 {
+  margin: 0 0 6px;
+}
+
+.atlas-card p {
+  margin: 8px 0;
+}
+
+.atlas-card ul {
+  margin: 8px 0 0;
+  padding-left: 18px;
+}
+
+.atlas-traits {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+@media (max-width: 1120px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    grid-template-rows: none;
+  }
+}
